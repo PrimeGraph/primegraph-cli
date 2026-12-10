@@ -1,5 +1,5 @@
-import { CliError } from '../output/errors';
 import { isRecord, send, stringField } from './http';
+import { CliError } from '../output/errors';
 
 export interface TokenSet {
   accessToken: string;

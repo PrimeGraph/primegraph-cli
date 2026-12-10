@@ -1,12 +1,11 @@
 import type { Argv, CommandModule, Options } from 'yargs';
 
-import type { OutputFormat } from '../output/render';
-import type { ToolCaller } from '../mcp/client';
-
 import { INPUT_FLAG } from './args';
 import { flagNameOf } from './flags';
 import type { ToolEntry, ToolManifest, ToolParam } from './manifest';
 import type { Placement } from './resource-map';
+import type { ToolCaller } from '../mcp/client';
+import type { OutputFormat } from '../output/render';
 
 export interface CommandRuntime {
   call: ToolCaller;

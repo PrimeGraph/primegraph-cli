@@ -1,11 +1,9 @@
 import { extname } from 'node:path';
-
 import { parse as parseYaml } from 'yaml';
-
-import { CliError } from '../output/errors';
 
 import { flagNameOf } from './flags';
 import type { ToolEntry, ToolParam } from './manifest';
+import { CliError } from '../output/errors';
 
 export const INPUT_FLAG = 'input';
 

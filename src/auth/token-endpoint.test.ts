@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { CliError } from '../output/errors';
 import { exchangeCode, refreshTokens, TokenRefusedError } from './token-endpoint';
+import { CliError } from '../output/errors';
 
 const TOKEN = 'http://localhost:8080/token';
 

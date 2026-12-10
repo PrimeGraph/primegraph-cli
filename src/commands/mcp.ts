@@ -1,13 +1,11 @@
 import { readFile as readFileFromDisk } from 'node:fs/promises';
-
 import type { Argv, CommandModule } from 'yargs';
-
-import type { ToolCaller } from '../mcp/client';
-import { render, type OutputFormat } from '../output/render';
 
 import { INPUT_FLAG, parseInputObject } from './args';
 import { summaryOf } from './build';
 import type { ToolManifest } from './manifest';
+import type { ToolCaller } from '../mcp/client';
+import { render, type OutputFormat } from '../output/render';
 
 export interface McpCommandDeps {
   call: ToolCaller & { listTools(): Promise<unknown> };

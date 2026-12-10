@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { CliError } from '../output/errors';
 import { downloadTo } from './download';
+import { CliError } from '../output/errors';
 
 function fetchAnswering(response: Response): typeof fetch {
   return () => Promise.resolve(response);

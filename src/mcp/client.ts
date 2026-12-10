@@ -46,9 +46,15 @@ function failureOf(error: unknown, endpoint: string): Error {
   return new CliError(`The MCP server at ${endpoint} failed: ${messageOf(error)}`);
 }
 
+/**
+ * How long one tool call may run. A compile or an import runs within its call and takes minutes,
+ * far past the minute the SDK allows by default.
+ */
+const CALL_TIMEOUT_MS = 30 * 60 * 1000;
+
 /** The JSON of the first text item of a tool answer, or the raw text when it is not JSON. */
-function answerOf(result: { content?: unknown; isError?: unknown }): unknown {
-  const content = Array.isArray(result.content) ? (result.content as unknown[]) : [];
+function answerOf(result: Record<string, unknown>): unknown {
+  const content = Array.isArray(result['content']) ? (result['content'] as unknown[]) : [];
   const item = content.find(
     (entry): entry is { type: 'text'; text: string } =>
       typeof entry === 'object' &&
@@ -58,7 +64,7 @@ function answerOf(result: { content?: unknown; isError?: unknown }): unknown {
   );
   const text = item?.text ?? null;
 
-  if (result.isError === true) {
+  if (result['isError'] === true) {
     throw new ToolFailedError(text ?? 'The tool failed without a message');
   }
   if (text === null) {
@@ -114,7 +120,9 @@ export function createToolCaller(args: {
   };
 
   const call = async (name: string, toolArgs: Record<string, unknown>): Promise<unknown> => {
-    const result = await withClient((client) => client.callTool({ name, arguments: toolArgs }));
+    const result = await withClient((client) =>
+      client.callTool({ name, arguments: toolArgs }, undefined, { timeout: CALL_TIMEOUT_MS }),
+    );
     return answerOf(result);
   };
 

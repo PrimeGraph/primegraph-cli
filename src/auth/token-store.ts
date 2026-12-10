@@ -1,8 +1,8 @@
 import { join } from 'node:path';
 
+import { isRecord } from './http';
 import { defaultConfigDir } from '../config/paths';
 import { readJson, writeJsonPrivate } from '../config/store';
-import { isRecord } from './http';
 
 const FILE = 'credentials.json';
 

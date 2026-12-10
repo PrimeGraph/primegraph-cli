@@ -1,5 +1,5 @@
-import { CliError } from '../output/errors';
 import { send, stringField } from './http';
+import { CliError } from '../output/errors';
 
 export interface AuthServer {
   authorizationEndpoint: string;

@@ -1,11 +1,9 @@
 import { join } from 'node:path';
-
 import { describe, expect, it } from 'vitest';
-
-import { CliError } from '../output/errors';
 
 import { assembleArgs, parseJsonArgument } from './args';
 import type { ToolEntry, ToolParam } from './manifest';
+import { CliError } from '../output/errors';
 
 function param(name: string, overrides: Partial<ToolParam> = {}): ToolParam {
   return {

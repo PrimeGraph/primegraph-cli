@@ -3,9 +3,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { CliError, NotSignedInError } from '../output/errors';
 import { accessTokenFor } from './session';
 import { type Credentials, loadCredentials, saveCredentials } from './token-store';
+import { CliError, NotSignedInError } from '../output/errors';
 
 const HOST = 'http://localhost:8080';
 const NOW = 1_700_000_000_000;

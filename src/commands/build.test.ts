@@ -107,9 +107,13 @@ function parseWithOutput(
 ): Promise<{ error: Error | null; output: string; calls: Call[] }> {
   const calls: Call[] = [];
   return new Promise((resolve) => {
-    void parser(calls).parse(args, {}, (error: Error | null, _argv: unknown, output: string) => {
-      resolve({ error, output, calls });
-    });
+    void parser(calls).parse(
+      args,
+      {},
+      (error: Error | undefined, _argv: unknown, output: string) => {
+        resolve({ error: error ?? null, output, calls });
+      },
+    );
   });
 }
 

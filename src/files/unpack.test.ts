@@ -4,8 +4,8 @@ import { join } from 'node:path';
 import { create, WriteEntry } from 'tar';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { CliError } from '../output/errors';
 import { unpackArchive } from './unpack';
+import { CliError } from '../output/errors';
 
 interface EntrySpec {
   path: string;

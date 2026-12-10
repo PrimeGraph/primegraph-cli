@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { CliError } from '../output/errors';
 import { startLoopback } from './loopback';
+import { CliError } from '../output/errors';
 
 async function visit(url: string): Promise<{ status: number; type: string | null }> {
   const response = await fetch(url);

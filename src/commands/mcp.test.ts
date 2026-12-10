@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import yargs from 'yargs';
 
-import type { OutputFormat } from '../output/render';
-
 import type { ToolManifest } from './manifest';
 import { mcpCommand } from './mcp';
+import type { OutputFormat } from '../output/render';
 
 const MANIFEST: ToolManifest = {
   tools: [

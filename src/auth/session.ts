@@ -1,7 +1,7 @@
-import { NotSignedInError } from '../output/errors';
 import { discoverAuthServer } from './discovery';
 import { refreshTokens, TokenRefusedError, type TokenSet } from './token-endpoint';
 import { clearCredentials, loadCredentials, saveCredentials } from './token-store';
+import { NotSignedInError } from '../output/errors';
 
 export interface SessionDeps {
   fetch: typeof fetch;

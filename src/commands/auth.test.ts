@@ -4,9 +4,9 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import yargs from 'yargs';
 
+import { type AuthCommandDeps, authCommand } from './auth';
 import { type Credentials, loadCredentials, saveCredentials } from '../auth/token-store';
 import { NotSignedInError } from '../output/errors';
-import { type AuthCommandDeps, authCommand } from './auth';
 
 const HOST = 'http://localhost:8080';
 

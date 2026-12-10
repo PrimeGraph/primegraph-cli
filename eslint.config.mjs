@@ -34,7 +34,8 @@ export default tseslint.config(
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-non-null-assertion': 'error',
 
-      'import/no-unresolved': 'error',
+      // The SDK is addressed by its export map subpaths, which the resolver does not follow.
+      'import/no-unresolved': ['error', { ignore: ['^@modelcontextprotocol/sdk/'] }],
       'import/order': [
         'error',
         {
