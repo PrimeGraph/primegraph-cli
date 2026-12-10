@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { parseSyncArgs, syncTools } from './sync-tools';
+import { parseSyncArgs, syncTools, syncToolsFromHost } from './sync-tools';
 import { CliError } from '../src/output/errors';
 
 const dirs: string[] = [];
@@ -68,5 +68,21 @@ describe('parseSyncArgs', () => {
   it('demands exactly one source', () => {
     expect(() => parseSyncArgs([])).toThrow(CliError);
     expect(() => parseSyncArgs(['--from', 'a.json', '--host'])).toThrow(CliError);
+  });
+});
+
+describe('syncToolsFromHost', () => {
+  it('reduces the tools the server lists and writes them', async () => {
+    const dir = await tempDir();
+    const out = join(dir, 'tools.json');
+    const manifest = await syncToolsFromHost({
+      listTools: () =>
+        Promise.resolve({
+          tools: [{ name: 'live', description: 'L.', inputSchema: { type: 'object' } }],
+        }),
+      out,
+    });
+    expect(manifest.tools.map((tool) => tool.name)).toEqual(['live']);
+    expect(JSON.parse(await readFile(out, 'utf8'))).toEqual(manifest);
   });
 });

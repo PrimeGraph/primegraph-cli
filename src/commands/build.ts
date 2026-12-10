@@ -7,6 +7,8 @@ import type { Placement } from './resource-map';
 import type { ToolCaller } from '../mcp/client';
 import type { OutputFormat } from '../output/render';
 
+export const OUT_FLAG = 'out';
+
 export interface CommandRuntime {
   call: ToolCaller;
   format: OutputFormat;
@@ -98,10 +100,16 @@ function leafCommand(args: {
           built = built.option(flagNameOf(param.name), optionOf(param));
         }
       }
-      return built.option(INPUT_FLAG, {
-        type: 'string',
-        describe: 'The whole argument object: JSON, or @file with JSON or YAML; flags override it',
-      });
+      return built
+        .option(INPUT_FLAG, {
+          type: 'string',
+          describe:
+            'The whole argument object: JSON, or @file with JSON or YAML; flags override it',
+        })
+        .option(OUT_FLAG, {
+          type: 'string',
+          describe: 'Save the file of an answer that carries a download link: a path or a folder',
+        });
     },
     handler: async (argv: Record<string, unknown>) => {
       await args.run(tool, fixed, argv);

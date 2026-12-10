@@ -5,6 +5,7 @@ import {
 } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { McpError } from '@modelcontextprotocol/sdk/types.js';
 
+import { accessTokenFor } from '../auth/session';
 import { mcpEndpoint } from '../config/host';
 import { CliError, NotSignedInError } from '../output/errors';
 
@@ -91,17 +92,19 @@ function bearerFetch(args: { token: () => Promise<string>; fetch: Fetch }): Fetc
  */
 export function createToolCaller(args: {
   host: string;
-  token: () => Promise<string>;
+  /** The bearer token of a request; the stored session of the host when absent. */
+  token?: () => Promise<string>;
   fetch?: Fetch;
 }): ToolCallerHandle {
   const endpoint = mcpEndpoint(args.host);
+  const token = args.token ?? (() => accessTokenFor(args.host));
   let connection: Promise<Client> | null = null;
 
   const connect = (): Promise<Client> => {
     if (connection === null) {
       const client = new Client(CLIENT_INFO);
       const transport = new StreamableHTTPClientTransport(new URL(endpoint), {
-        fetch: bearerFetch({ token: args.token, fetch: args.fetch ?? fetch }),
+        fetch: bearerFetch({ token, fetch: args.fetch ?? fetch }),
       });
       connection = client.connect(transport).then(() => client);
       connection.catch(() => {

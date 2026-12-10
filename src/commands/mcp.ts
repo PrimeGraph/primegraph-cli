@@ -4,6 +4,7 @@ import type { Argv, CommandModule } from 'yargs';
 import { INPUT_FLAG, parseInputObject } from './args';
 import { summaryOf } from './build';
 import type { ToolManifest } from './manifest';
+import { printAnswer } from './run';
 import type { ToolCaller } from '../mcp/client';
 import { render, type OutputFormat } from '../output/render';
 
@@ -11,6 +12,8 @@ export interface McpCommandDeps {
   call: ToolCaller & { listTools(): Promise<unknown> };
   print: (text: string) => void;
   format: OutputFormat;
+  /** Sets the exit code of the process without ending it; a refusal sets 1. */
+  setExitCode: (code: number) => void;
   manifest: ToolManifest;
   readFile?: (path: string) => Promise<string>;
 }
@@ -77,8 +80,7 @@ function callCommand(deps: McpCommandDeps): CommandModule {
         text: input === undefined ? undefined : String(input),
         readFile: deps.readFile ?? ((path) => readFileFromDisk(path, 'utf8')),
       });
-      const answer = await deps.call(String(argv['tool']), args);
-      deps.print(render(answer, deps.format));
+      printAnswer(await deps.call(String(argv['tool']), args), deps);
     },
   };
 }
