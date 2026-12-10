@@ -33,12 +33,8 @@ const PAGES: Record<CallbackPageKind, PageText> = {
 };
 
 const STYLE = `
-:root { color-scheme: light dark; --bg: #f6f6f7; --card: #ffffff; --ink: #18181b; --muted: #6b6b76;
+:root { color-scheme: light; --bg: #f6f6f7; --card: #ffffff; --ink: #18181b; --muted: #6b6b76;
   --line: #e6e6ea; --ok: #5b3fe4; --ok-soft: #efecfd; --error: #c8321e; --error-soft: #fcecea; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #111114; --card: #1b1b20; --ink: #f4f4f6; --muted: #a0a0ad; --line: #2c2c34;
-    --ok: #a594ff; --ok-soft: #2a2550; --error: #ff8a78; --error-soft: #47211c; }
-}
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body { display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--ink);
