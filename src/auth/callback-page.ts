@@ -14,7 +14,7 @@ const CROSS = 'M7 7l10 10M17 7L7 17';
 const PAGES: Record<CallbackPageKind, PageText> = {
   'signed-in': {
     title: 'Signed in',
-    text: 'You can close this tab and return to the terminal.',
+    text: 'The PrimeGraph CLI is signed in. You can close this tab and return to the terminal.',
     tone: 'ok',
     mark: CHECK,
   },
@@ -32,27 +32,45 @@ const PAGES: Record<CallbackPageKind, PageText> = {
   },
 };
 
+/** The PrimeGraph mark, drawn inline in one colour so the page references nothing. */
+const LOGO = [
+  '<svg class="logo" viewBox="0 0 100 100" fill="none" aria-hidden="true">',
+  '<g stroke="#7c3aed" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">',
+  '<path d="M50 10 84.64 30v40L50 90 15.36 70V30Z"/>',
+  '<path d="M50 10 38 50M84.64 30 38 50M84.64 70 38 50M50 90 38 50M15.36 70 38 50M15.36 30 38 50"/>',
+  '</g>',
+  '<g fill="#7c3aed">',
+  '<circle cx="50" cy="10" r="6"/><circle cx="84.64" cy="30" r="6"/>',
+  '<circle cx="84.64" cy="70" r="6"/><circle cx="50" cy="90" r="6"/>',
+  '<circle cx="15.36" cy="70" r="6"/><circle cx="15.36" cy="30" r="6"/>',
+  '<circle cx="38" cy="50" r="6"/>',
+  '</g>',
+  '</svg>',
+].join('');
+
+/** The look of the PrimeGraph web app, whose authorization page the browser has just left. */
 const STYLE = `
-:root { color-scheme: light; --bg: #f6f6f7; --card: #ffffff; --ink: #18181b; --muted: #6b6b76;
-  --line: #e6e6ea; --ok: #5b3fe4; --ok-soft: #efecfd; --error: #c8321e; --error-soft: #fcecea; }
+:root { color-scheme: light; }
 * { box-sizing: border-box; }
-html, body { height: 100%; margin: 0; }
-body { display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--ink);
-  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-main { width: 100%; max-width: 400px; padding: 40px 32px 32px; text-align: center;
-  background: var(--card); border: 1px solid var(--line); border-radius: 20px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06); }
-.mark { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 20px;
-  border-radius: 50%; }
-.mark svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2.4;
-  stroke-linecap: round; stroke-linejoin: round; }
-.ok { color: var(--ok); background: var(--ok-soft); }
-.error { color: var(--error); background: var(--error-soft); }
-h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 650; }
-p { margin: 0; color: var(--muted); }
-footer { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted);
-  font-size: 13px; letter-spacing: 0.02em; }
-footer b { color: var(--ink); font-weight: 650; }
+html, body { margin: 0; }
+body { min-height: 100vh; background: #fafafa; color: #202124;
+  font: 14px/1.5 Inter, Roboto, 'Helvetica Neue', sans-serif; }
+header { display: flex; align-items: center; gap: 12px; height: 64px; padding: 8px 22px;
+  font-size: 20px; font-weight: 600; white-space: nowrap; }
+.logo { width: 28px; height: 28px; flex-shrink: 0; }
+.page { display: flex; justify-content: center; padding: 32px; }
+main { width: 100%; max-width: 480px; padding: 32px; background: #ffffff; border-radius: 12px;
+  box-shadow: 0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px rgba(0, 0, 0, 0.14),
+  0 1px 3px rgba(0, 0, 0, 0.12); }
+h1 { margin: 0 0 24px; font-size: 24px; line-height: 1.334; font-weight: 400; }
+.note { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 12px 16px;
+  border-radius: 12px; color: #3c4043; }
+.note svg { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: currentColor;
+  stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ok { background: #e6f4ea; }
+.ok svg { color: #1e8e3e; }
+.error { background: #fce8e6; }
+.error svg { color: #d93025; }
 `
   .replace(/\s+/gu, ' ')
   .trim();
@@ -77,12 +95,13 @@ export function callbackPage(kind: CallbackPageKind): string {
     `<style>${STYLE}</style>`,
     '</head>',
     '<body>',
+    `<header>${LOGO}PrimeGraph</header>`,
+    '<div class="page">',
     '<main>',
-    `<div class="mark ${tone}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${mark}"/></svg></div>`,
     `<h1>${title}</h1>`,
-    `<p>${text}</p>`,
-    '<footer><b>PrimeGraph</b> CLI</footer>',
+    `<p class="note ${tone}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${mark}"/></svg>${text}</p>`,
     '</main>',
+    '</div>',
     `<script>${SCRIPT}</script>`,
     '</body>',
     '</html>',
