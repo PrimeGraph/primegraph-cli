@@ -25,7 +25,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
-          node-version: '24'
+          node-version: '24.22.3'
           cache: npm
       - run: npm ci
       - name: Lint the commit messages the change adds
@@ -35,22 +35,17 @@ jobs:
         run: npx commitlint --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
 
   build-and-test:
-    name: Build and test (${{ matrix.os }}, Node ${{ matrix.node }})
+    name: Build and test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, macos-latest, windows-latest]
-        node: ['24']
-        include:
-          # The lowest Node the package declares in engines.
-          - os: ubuntu-24.04
-            node: '22.12'
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v6
         with:
-          node-version: ${{ matrix.node }}
+          node-version: '24.22.3'
           cache: npm
       - run: npm ci
       - run: npm run lint

@@ -18,7 +18,7 @@ npx primegraph --help          # without installing
 brew install primegraph/tap/primegraph
 ```
 
-Requirements: Node.js 22.12 or newer. The package has no native addons, so the same install works
+Requirements: Node.js 24. The package has no native addons, so the same install works
 on Windows, macOS and Linux.
 
 ## Quick start
