@@ -18,7 +18,6 @@ const GROUPS = [
   'stores',
   'assets',
   'members',
-  'project-graph',
   'models',
   'database',
   'connector',
