@@ -15,16 +15,22 @@ const MANIFEST: ToolManifest = {
 interface Harness {
   lines: string[];
   calls: { name: string; args: Record<string, unknown> }[];
+  exitCodes: number[];
   run: (argv: string[]) => Promise<unknown>;
 }
 
 function harness(format: OutputFormat = 'json'): Harness {
   const lines: string[] = [];
   const calls: Harness['calls'] = [];
+  const exitCodes: number[] = [];
   const call = Object.assign(
     (name: string, args: Record<string, unknown>) => {
       calls.push({ name, args });
-      return Promise.resolve({ ok: true, name });
+      return Promise.resolve(
+        name === 'refused'
+          ? { valid: false, errors: [{ path: 'x', message: 'no' }] }
+          : { ok: true, name },
+      );
     },
     {
       listTools: () =>
@@ -35,6 +41,7 @@ function harness(format: OutputFormat = 'json'): Harness {
     call,
     print: (text) => lines.push(text),
     format,
+    setExitCode: (code) => exitCodes.push(code),
     manifest: MANIFEST,
     readFile: (path) =>
       path === 'args.yaml' ? Promise.resolve('a: 1\n') : Promise.reject(new Error('ENOENT')),
@@ -42,6 +49,7 @@ function harness(format: OutputFormat = 'json'): Harness {
   return {
     lines,
     calls,
+    exitCodes,
     run: (argv) =>
       yargs().version(false).strict().exitProcess(false).command(command).parseAsync(argv),
   };
@@ -79,6 +87,13 @@ describe('mcp call', () => {
       { name: 'a_tool', args: { a: 1 } },
       { name: 'b_tool', args: {} },
     ]);
+  });
+
+  it('prints a refusal of the product and sets exit code 1', async () => {
+    const { lines, exitCodes, run } = harness('json');
+    await run(['mcp', 'call', 'refused']);
+    expect(JSON.parse(lines.join('\n'))).toMatchObject({ valid: false });
+    expect(exitCodes).toEqual([1]);
   });
 
   it('refuses an input that is not an object', async () => {

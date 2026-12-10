@@ -1,9 +1,8 @@
 import { readFile, stat } from 'node:fs/promises';
 import { basename, extname } from 'node:path';
 
+import type { ToolCaller } from '../mcp/client';
 import { CliError } from '../output/errors';
-
-export type FileToolCaller = (name: string, args: Record<string, unknown>) => Promise<unknown>;
 
 interface UploadGrant {
   fileRef: string;
@@ -88,7 +87,7 @@ async function sizeOf(path: string): Promise<number> {
 /** Stages a local file through `request_file_upload` and returns its `fileRef`. */
 export async function stageFile(args: {
   path: string;
-  call: FileToolCaller;
+  call: ToolCaller;
   fetch?: typeof fetch;
 }): Promise<string> {
   const doFetch = args.fetch ?? fetch;

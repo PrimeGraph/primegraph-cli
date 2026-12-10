@@ -5,6 +5,8 @@ import { parseArgs } from 'node:util';
 
 import type { ToolManifest } from '../src/commands/manifest';
 import { reduceToolList } from '../src/commands/reduce';
+import { resolveHost } from '../src/config/host';
+import { createToolCaller } from '../src/mcp/client';
 import { CliError } from '../src/output/errors';
 
 export const MANIFEST_FILE = join(
@@ -52,18 +54,42 @@ export async function syncTools(args: { from: string; out: string }): Promise<To
     throw new CliError(`Cannot read ${args.from}: ${error instanceof Error ? error.message : ''}`);
   }
 
-  const manifest = reduceToolList(toolListOf(parsed, args.from));
+  return writeManifest({ list: toolListOf(parsed, args.from), out: args.out });
+}
+
+async function writeManifest(args: {
+  list: { tools: unknown[] };
+  out: string;
+}): Promise<ToolManifest> {
+  const manifest = reduceToolList(args.list);
   await mkdir(dirname(args.out), { recursive: true });
   await writeFile(args.out, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
   return manifest;
 }
 
+/** Reduces the live `tools/list` of a server, read with the stored session, and writes it. */
+export async function syncToolsFromHost(args: {
+  listTools: () => Promise<{ tools: unknown[] }>;
+  out: string;
+}): Promise<ToolManifest> {
+  return writeManifest({ list: await args.listTools(), out: args.out });
+}
+
+async function manifestFromHost(): Promise<ToolManifest> {
+  const caller = createToolCaller({ host: resolveHost(process.env) });
+  try {
+    return await syncToolsFromHost({ listTools: () => caller.listTools(), out: MANIFEST_FILE });
+  } finally {
+    await caller.close();
+  }
+}
+
 async function main(argv: string[]): Promise<void> {
   const args = parseSyncArgs(argv);
-  if (args.from === null) {
-    throw new CliError('sync-tools --host is not implemented yet; use --from <tool-list.json>');
-  }
-  const manifest = await syncTools({ from: args.from, out: MANIFEST_FILE });
+  const manifest =
+    args.from === null
+      ? await manifestFromHost()
+      : await syncTools({ from: args.from, out: MANIFEST_FILE });
   process.stdout.write(`${manifest.tools.length} tools written to ${MANIFEST_FILE}\n`);
 }
 
