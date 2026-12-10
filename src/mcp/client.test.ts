@@ -18,6 +18,7 @@ import { CliError, NotSignedInError } from '../output/errors';
 interface Fixture {
   host: string;
   authorizations: string[];
+  closedSessions: string[];
   stop: () => Promise<void>;
 }
 
@@ -46,7 +47,13 @@ function mcpServer(executed: string[] = []): Server {
 
 async function startServer(accepted: (authorization: string) => boolean): Promise<Fixture> {
   const authorizations: string[] = [];
-  const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: () => randomUUID() });
+  const closedSessions: string[] = [];
+  const transport = new StreamableHTTPServerTransport({
+    sessionIdGenerator: () => randomUUID(),
+    onsessionclosed: (sessionId) => {
+      closedSessions.push(sessionId);
+    },
+  });
   await mcpServer().connect(transport);
 
   const http: HttpServer = createServer((req, res) => {
@@ -64,6 +71,7 @@ async function startServer(accepted: (authorization: string) => boolean): Promis
   return {
     host: `http://127.0.0.1:${port}`,
     authorizations,
+    closedSessions,
     stop: async () => {
       await transport.close();
       await new Promise<void>((resolve) => http.close(() => resolve()));
@@ -97,6 +105,17 @@ describe('createToolCaller', () => {
 
     expect(server.authorizations.length).toBeGreaterThan(0);
     expect(new Set(server.authorizations)).toEqual(new Set(['Bearer t1']));
+  });
+
+  it('ends its session on the server when it closes', async () => {
+    const server = await fixture();
+    const call = createToolCaller({ host: server.host, token: () => Promise.resolve('t1') });
+
+    await call('echo', {});
+    expect(server.closedSessions).toHaveLength(0);
+    await call.close();
+
+    expect(server.closedSessions).toHaveLength(1);
   });
 
   it('falls back to the raw text when the answer is not JSON', async () => {

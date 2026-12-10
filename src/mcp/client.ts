@@ -237,9 +237,23 @@ export function createToolCaller(args: {
       return { tools };
     });
 
+  /** Tells the server the session is over, so it does not keep one per finished command. */
+  const endSession = async (pending: Promise<Client>): Promise<void> => {
+    try {
+      const transport = (await pending).transport;
+      if (transport instanceof StreamableHTTPClientTransport) {
+        await transport.terminateSession();
+      }
+    } catch {
+      // A session the server no longer knows, or cannot be reached for, needs no farewell.
+    }
+  };
+
   const close = async (): Promise<void> => {
     if (connection !== null) {
-      await drop(connection);
+      const pending = connection;
+      await endSession(pending);
+      await drop(pending);
     }
   };
 
