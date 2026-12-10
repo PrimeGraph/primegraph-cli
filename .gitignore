@@ -1,0 +1,25 @@
+# Build output
+dist/
+*.tsbuildinfo
+coverage/
+
+# Dependencies
+node_modules/
+
+# Credentials and local environment
+.npmrc
+.env
+.env.*
+*.pem
+*.key
+
+# Editors and OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-error.log*
