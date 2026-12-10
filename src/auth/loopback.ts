@@ -1,6 +1,7 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
+import { callbackPage } from './callback-page';
 import { CliError } from '../output/errors';
 
 export const LOOPBACK_TIMEOUT_MS = 5 * 60 * 1000;
@@ -37,13 +38,6 @@ function outcomeOf(query: URLSearchParams, state: string): Outcome {
   }
 
   return { kind: 'code', code };
-}
-
-function page(title: string, text: string): string {
-  return (
-    `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${title}</title></head>` +
-    `<body><h1>${title}</h1><p>${text}</p></body></html>`
-  );
 }
 
 function answer(response: ServerResponse, status: number, body: string): void {
@@ -87,20 +81,16 @@ export async function startLoopback(args: {
     const url = new URL(request.url ?? '/', `http://${HOST}`);
 
     if (url.pathname !== CALLBACK_PATH) {
-      answer(response, 404, page('Not found', 'This address only receives the sign-in.'));
+      answer(response, 404, callbackPage('not-found'));
       return;
     }
 
     const outcome = outcomeOf(url.searchParams, args.state);
 
     if (outcome.kind === 'code') {
-      answer(
-        response,
-        200,
-        page('Signed in', 'You can close this tab and return to the terminal.'),
-      );
+      answer(response, 200, callbackPage('signed-in'));
     } else {
-      answer(response, 400, page('Sign-in failed', 'Return to the terminal for the details.'));
+      answer(response, 400, callbackPage('failed'));
     }
 
     response.on('finish', () => settle(outcome));
