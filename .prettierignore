@@ -1,0 +1,4 @@
+dist
+node_modules
+src/commands/generated
+package-lock.json
