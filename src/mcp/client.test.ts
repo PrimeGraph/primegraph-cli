@@ -1,3 +1,4 @@
+import { StreamableHTTPError } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import {
@@ -7,11 +8,11 @@ import {
   McpError,
 } from '@modelcontextprotocol/sdk/types.js';
 import { randomUUID } from 'node:crypto';
-import { createServer, type Server as HttpServer } from 'node:http';
+import { createServer, type IncomingMessage, type Server as HttpServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { createToolCaller, ToolFailedError } from './client';
+import { createToolCaller, isLostSession, ToolFailedError } from './client';
 import { CliError, NotSignedInError } from '../output/errors';
 
 interface Fixture {
@@ -20,12 +21,13 @@ interface Fixture {
   stop: () => Promise<void>;
 }
 
-function mcpServer(): Server {
+function mcpServer(executed: string[] = []): Server {
   const server = new Server({ name: 'test', version: '1' }, { capabilities: { tools: {} } });
   server.setRequestHandler(ListToolsRequestSchema, () => ({
     tools: [{ name: 'echo', description: 'Echo.', inputSchema: { type: 'object' } }],
   }));
   server.setRequestHandler(CallToolRequestSchema, (request) => {
+    executed.push(request.params.name);
     switch (request.params.name) {
       case 'echo':
         return {
@@ -183,5 +185,223 @@ describe('createToolCaller', () => {
       token: () => Promise.resolve('t'),
     });
     await expect(call.close()).resolves.toBeUndefined();
+  });
+});
+
+type Verdict = 'lost' | 'boom' | null;
+
+interface SessionFixture {
+  host: string;
+  /** The tools the server ran. */
+  executed: string[];
+  /** The tools/call requests that reached the HTTP layer. */
+  callPosts: number;
+  initializations: number;
+}
+
+const LOST_SESSION_BODY = JSON.stringify({
+  jsonrpc: '2.0',
+  error: { code: -32000, message: 'Bad Request: Server not initialized' },
+  id: null,
+});
+
+async function bodyOf(req: IncomingMessage): Promise<unknown> {
+  const chunks: Buffer[] = [];
+  for await (const chunk of req) {
+    chunks.push(chunk as Buffer);
+  }
+  const text = Buffer.concat(chunks).toString('utf8');
+  return text === '' ? undefined : (JSON.parse(text) as unknown);
+}
+
+function methodOf(body: unknown): string | null {
+  if (typeof body === 'object' && body !== null && 'method' in body) {
+    return String((body as { method: unknown }).method);
+  }
+  return null;
+}
+
+/**
+ * A server with one MCP session per initialize, as a fleet of instances behind one URL looks to
+ * a client; `intercept` may refuse a tools/call before it reaches the session.
+ */
+async function sessionFixture(intercept: (call: number) => Verdict): Promise<SessionFixture> {
+  const state: SessionFixture = { host: '', executed: [], callPosts: 0, initializations: 0 };
+  const sessions = new Map<string, StreamableHTTPServerTransport>();
+
+  const route = async (
+    req: IncomingMessage,
+    body: unknown,
+  ): Promise<StreamableHTTPServerTransport> => {
+    const id = req.headers['mcp-session-id'];
+    const known = typeof id === 'string' ? sessions.get(id) : undefined;
+    if (known !== undefined) {
+      return known;
+    }
+    state.initializations += methodOf(body) === 'initialize' ? 1 : 0;
+    const transport = new StreamableHTTPServerTransport({
+      sessionIdGenerator: () => randomUUID(),
+      onsessioninitialized: (sessionId) => {
+        sessions.set(sessionId, transport);
+      },
+    });
+    await mcpServer(state.executed).connect(transport);
+    return transport;
+  };
+
+  const http = createServer((req, res) => {
+    void (async () => {
+      const body = await bodyOf(req);
+      if (methodOf(body) === 'tools/call') {
+        state.callPosts += 1;
+        const verdict = intercept(state.callPosts);
+        if (verdict === 'lost') {
+          res.writeHead(400, { 'content-type': 'application/json' }).end(LOST_SESSION_BODY);
+          return;
+        }
+        if (verdict === 'boom') {
+          res.writeHead(500).end('boom');
+          return;
+        }
+      }
+      await (await route(req, body)).handleRequest(req, res, body);
+    })();
+  });
+  await new Promise<void>((resolve) => http.listen(0, '127.0.0.1', resolve));
+  const { port } = http.address() as AddressInfo;
+  state.host = `http://127.0.0.1:${port}`;
+  stops.push(async () => {
+    for (const transport of sessions.values()) {
+      await transport.close();
+    }
+    http.closeAllConnections();
+    await new Promise<void>((resolve) => http.close(() => resolve()));
+  });
+  return state;
+}
+
+describe('connection retry', () => {
+  function bodyText(init: RequestInit | undefined): string {
+    return typeof init?.body === 'string' ? init.body : '';
+  }
+
+  it('retries a handshake that failed on the network once, after a pause', async () => {
+    const server = await fixture();
+    const sleeps: number[] = [];
+    let failures = 1;
+    const call = createToolCaller({
+      host: server.host,
+      token: () => Promise.resolve('t'),
+      sleep: (ms) => {
+        sleeps.push(ms);
+        return Promise.resolve();
+      },
+      fetch: (url, init) => {
+        if (failures > 0) {
+          failures -= 1;
+          return Promise.reject(new TypeError('fetch failed'));
+        }
+        return fetch(url, init);
+      },
+    });
+
+    await expect(call('echo', { a: 1 })).resolves.toEqual({ got: { a: 1 } });
+    await call.close();
+    expect(sleeps).toEqual([500]);
+  });
+
+  it('reports a second network failure naming the endpoint and PRIMEGRAPH_MCP_URL', async () => {
+    let initializes = 0;
+    const call = createToolCaller({
+      host: 'http://127.0.0.1:9',
+      token: () => Promise.resolve('t'),
+      sleep: () => Promise.resolve(),
+      fetch: (_url, init) => {
+        initializes += bodyText(init).includes('"initialize"') ? 1 : 0;
+        return Promise.reject(new TypeError('fetch failed'));
+      },
+    });
+
+    const failure = call('echo', {});
+    await expect(failure).rejects.toBeInstanceOf(CliError);
+    await expect(failure).rejects.toThrow(/http:\/\/127\.0\.0\.1:9\/mcp.*PRIMEGRAPH_MCP_URL/su);
+    expect(initializes).toBe(2);
+    await call.close();
+  });
+
+  it('never resends a tool call that failed on the network', async () => {
+    const server = await fixture();
+    const sleeps: number[] = [];
+    let callPosts = 0;
+    const call = createToolCaller({
+      host: server.host,
+      token: () => Promise.resolve('t'),
+      sleep: (ms) => {
+        sleeps.push(ms);
+        return Promise.resolve();
+      },
+      fetch: (url, init) => {
+        if (bodyText(init).includes('"tools/call"')) {
+          callPosts += 1;
+          return Promise.reject(new TypeError('fetch failed'));
+        }
+        return fetch(url, init);
+      },
+    });
+
+    await expect(call('echo', {})).rejects.toThrow(/Check the network/u);
+    await call.close();
+    expect(callPosts).toBe(1);
+    expect(sleeps).toEqual([]);
+  });
+});
+
+describe('lost session recovery', () => {
+  it('opens a new session and resends a call the server refused for an unknown session', async () => {
+    const server = await sessionFixture((post) => (post === 1 ? 'lost' : null));
+    const call = createToolCaller({ host: server.host, token: () => Promise.resolve('t') });
+
+    await expect(call('echo', { a: 1 })).resolves.toEqual({ got: { a: 1 } });
+    await call.close();
+    expect(server.initializations).toBe(2);
+    expect(server.callPosts).toBe(2);
+    expect(server.executed).toEqual(['echo']);
+  });
+
+  it('never resends a call that failed otherwise', async () => {
+    const server = await sessionFixture(() => 'boom');
+    const call = createToolCaller({ host: server.host, token: () => Promise.resolve('t') });
+
+    await expect(call('echo', {})).rejects.toBeInstanceOf(CliError);
+    await call.close();
+    expect(server.callPosts).toBe(1);
+    expect(server.initializations).toBe(1);
+  });
+
+  it('gives up after three recoveries in a row', async () => {
+    const server = await sessionFixture(() => 'lost');
+    const call = createToolCaller({ host: server.host, token: () => Promise.resolve('t') });
+
+    const failure = call('echo', {});
+    await expect(failure).rejects.toBeInstanceOf(CliError);
+    await expect(failure).rejects.toThrow(/lost the session 4 times/u);
+    await call.close();
+    expect(server.callPosts).toBe(4);
+    expect(server.executed).toEqual([]);
+  });
+});
+
+describe('isLostSession', () => {
+  it('matches an unknown session and nothing else', () => {
+    expect(
+      isLostSession(
+        new StreamableHTTPError(400, `Error POSTing to endpoint: ${LOST_SESSION_BODY}`),
+      ),
+    ).toBe(true);
+    expect(isLostSession(new StreamableHTTPError(404, 'Session not found'))).toBe(true);
+    expect(isLostSession(new McpError(-32000, 'Bad Request: Server not initialized'))).toBe(true);
+    expect(isLostSession(new StreamableHTTPError(500, 'boom'))).toBe(false);
+    expect(isLostSession(new McpError(ErrorCode.InvalidParams, 'Tool x not found'))).toBe(false);
+    expect(isLostSession(new TypeError('fetch failed'))).toBe(false);
   });
 });
