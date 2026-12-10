@@ -406,3 +406,179 @@ export const RESOURCE_MAP: Record<string, Placement[]> = {
   ...SCREEN_KIT,
   ...REFERENCE,
 };
+
+const KIND_NAMES: Record<Kind, string> = {
+  models: 'models graph',
+  database: 'database graph',
+  connector: 'database connector graph',
+  backend: 'backend graph',
+  frontend: 'frontend graph',
+  'screen-kit': 'ScreenKit graph',
+};
+
+const DEPLOYED_KINDS: Kind[] = ['backend', 'database', 'connector', 'screen-kit'];
+
+/** The subgroups every kind has: `noun` reads "<noun> of the <kind> graph". */
+const EVERY_KIND_GROUPS: Record<string, string> = {
+  nodes: 'Nodes',
+  'node-tags': 'Tags of the nodes',
+  'node-colors': 'Colors of the nodes',
+  exports: 'Exports',
+  code: 'Generated code',
+  publish: 'Publishing',
+};
+
+const LOGIC_GROUPS: Record<string, string> = {
+  blocks: 'Blocks',
+  steps: 'Steps of the blocks',
+  'extension-steps': 'Extension steps of the blocks',
+  types: 'Types of the blocks',
+  programs: 'Custom programs',
+  transports: 'Transports',
+  events: 'Transport events',
+  'event-bodies': 'Bodies of the transport events',
+  'event-types': 'Event types of the transports',
+  'callable-events': 'Events a block can call',
+  handlers: 'Handlers of the transport events',
+  'path-templates': 'Path templates of the transport events',
+  variables: 'Variables',
+  secrets: 'Secret values of the variables',
+  'effective-variables': 'Variables in effect',
+};
+
+const KIND_GROUPS: Record<Kind, Record<string, string>> = {
+  models: {
+    fields: 'Fields of the models',
+    openapi: 'OpenAPI schemas',
+    schemas: 'Schemas of the model nodes',
+  },
+  database: {
+    entities: 'Entities',
+    fields: 'Fields of the entities',
+    key: 'Keys of the entities',
+    driver: 'Driver settings of the entities',
+    defaults: 'Default values of the fields',
+    indexes: 'Indexes of the entities',
+    relations: 'Relations between the entities',
+    access: 'Access rules',
+    schemas: 'Schemas of the entities',
+    migration: 'The migration of the next publish',
+    'store-profile': 'The profile of the store',
+  },
+  connector: {
+    operations: 'Operations',
+    envelope: 'Envelopes of the operations',
+    where: 'Filters of the operations',
+    order: 'Sort orders of the operations',
+    include: 'Included relations of the operations',
+    values: 'Written values of the operations',
+    sql: 'SQL of the operations',
+    access: 'Access rules',
+    'index-requirements': 'Indexes the operations need',
+    'target-entities': 'Entities the operations target',
+  },
+  backend: LOGIC_GROUPS,
+  frontend: LOGIC_GROUPS,
+  'screen-kit': {
+    screens: 'Screens',
+    'screen-parts': 'Parts of the screens',
+    surroundings: 'What surrounds a screen',
+    'custom-screens': 'Custom screens',
+    'custom-components': 'Custom components',
+    routes: 'Routes between the screens',
+    schemas: 'Schemas of the types',
+    theme: 'The theme',
+    'theme entries': 'Entries of the theme',
+    'theme entry-parts': 'Parts of the theme entries',
+    'theme settings': 'Settings of the theme',
+    figma: 'Figma boards',
+    'build-artifacts': 'App build artifacts',
+  },
+};
+
+const TOP_GROUPS: Record<string, string> = {
+  user: 'Your profile: read, rename, photo',
+  projects: 'Projects: list, create, delete, clone, declaration export and import, transfers',
+  demos: 'The demo catalog: list, read, install, parts',
+  project: 'One project: details, environments, images, demo catalog entry, folders',
+  integrations: 'Integrations: list, check, unlink, GitHub repositories, Codemagic applications',
+  variables: 'Project and graph variables, secrets, sync status, effective variables',
+  themes: 'Project themes, global themes, built-in templates, fonts',
+  stores: 'Stores: list, read, save, delete, profile',
+  assets: 'Assets: list, upload, rename, delete, sign',
+  members: 'Project users and their roles',
+  'project-graph':
+    'The project graph by version: nodes, dependencies, validation, publish, deploy, versions',
+  reference: 'Reference examples, chains, product overview',
+};
+
+const NESTED_GROUPS: Record<string, string> = {
+  'user photo': 'Your profile photo',
+  'projects transfers': 'Declaration import and export transfers',
+  'demos parts': 'Parts of a demo project',
+  'project cover': 'The cover image of the project',
+  'project demo': 'The entry of the project in the demo catalog',
+  'project description': 'The description of the project',
+  'project environments': 'Environments of the project',
+  'project folders': 'Folders of the project',
+  'project logo': 'The logo of the project',
+  'project screenshots': 'Screenshots of the project',
+  'integrations codemagic-apps': 'Codemagic applications of an integration',
+  'integrations repositories': 'GitHub repositories of an integration',
+  'variables effective': 'Variables in effect for a graph',
+  'variables graph': 'Variables of a graph',
+  'variables graph-secrets': 'Secret values of graph variables',
+  'variables secrets': 'Secret values of project variables',
+  'variables sync': 'Sync status of the project variables',
+  'themes archive': 'Theme archives',
+  'themes builtin-templates': 'Built-in theme templates',
+  'themes entries': 'Entries of a project theme',
+  'themes entry-parts': 'Parts of the entries of a project theme',
+  'themes fonts': 'Fonts',
+  'themes global': 'Global themes',
+  'themes global-entries': 'Entries of a global theme',
+  'themes global-settings': 'Settings of a global theme',
+  'themes settings': 'Settings of a project theme',
+  'stores profile': 'The profile of a store',
+  'assets uploads': 'File uploads',
+  'members role': 'The role of a project user',
+  'project-graph bundles': 'Published bundles',
+  'project-graph code': 'Generated code of the project',
+  'project-graph dependencies': 'Dependencies between the graphs',
+  'project-graph deploy': 'Deployment of the project',
+  'project-graph hosting': 'Hosting resources',
+  'project-graph nodes': 'Nodes of the project graph',
+  'project-graph packages': 'Packages of the graphs',
+  'project-graph publish': 'Publishing of the project',
+  'project-graph refs': 'References between the graphs',
+  'project-graph targets': 'Deployment targets',
+  'project-graph validations': 'Validation results of the project graph',
+  'project-graph variants': 'Variants of the project graph',
+  'project-graph versions': 'Published versions of the project graph',
+  'reference chains': 'Reference chains',
+  'reference examples': 'Reference examples',
+  'reference overview': 'The product overview',
+  'reference parts': 'Parts of the reference examples',
+};
+
+function kindGroups(kind: Kind): Record<string, string> {
+  const name = KIND_NAMES[kind];
+  const groups: Record<string, string> = {
+    [kind]: `The ${name}: version state, nodes, validation, export and import, its own tools`,
+  };
+  const nouns: Record<string, string> = { ...EVERY_KIND_GROUPS, ...KIND_GROUPS[kind] };
+  if (DEPLOYED_KINDS.includes(kind)) {
+    nouns['deploy'] = 'Deployment';
+  }
+  for (const [noun, text] of Object.entries(nouns)) {
+    groups[`${kind} ${noun}`] = `${text} of the ${name}`;
+  }
+  return groups;
+}
+
+/** A short description of every group of the command tree, keyed by the space-joined path. */
+export const GROUP_DESCRIPTIONS: Record<string, string> = {
+  ...TOP_GROUPS,
+  ...NESTED_GROUPS,
+  ...Object.fromEntries(ALL_KINDS.flatMap((kind) => Object.entries(kindGroups(kind)))),
+};

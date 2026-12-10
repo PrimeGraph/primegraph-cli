@@ -7,6 +7,8 @@ that parameter as a flag.
 
 ## assets
 
+Assets: list, upload, rename, delete, sign.
+
 | command | what it does | MCP tool |
 |---|---|---|
 | `primegraph assets delete` | Deletes an asset of the project and its file for good, as Delete on the Assets page does. | `delete_asset` |
@@ -17,6 +19,8 @@ that parameter as a flag.
 | `primegraph assets uploads create` | Prepare the hand-over of one file to a tool that takes a file (a profile photo, a project archive to import, a project logo, cover or screenshot). | `request_file_upload` |
 
 ## backend
+
+The backend graph: version state, nodes, validation, export and import, its own tools.
 
 | command | what it does | MCP tool |
 |---|---|---|
@@ -70,6 +74,8 @@ that parameter as a flag.
 
 ## connector
 
+The database connector graph: version state, nodes, validation, export and import, its own tools.
+
 | command | what it does | MCP tool |
 |---|---|---|
 | `primegraph connector access validate` | Validates access rules without writing: the four actions `access` and the per-field `fieldAccess` of an entity of the database graph of the session, or the tightened `access` of an operation of the connector graph of the session. | `validate_access` |
@@ -106,6 +112,8 @@ that parameter as a flag.
 | `primegraph connector where validate` | Validates the filter `where` of an operation: its fields, operators, values and what the store can run, the index requirement and the read rule held against the query among them, without writing. | `validate_where` |
 
 ## database
+
+The database graph: version state, nodes, validation, export and import, its own tools.
 
 | command | what it does | MCP tool |
 |---|---|---|
@@ -146,6 +154,8 @@ that parameter as a flag.
 
 ## demos
 
+The demo catalog: list, read, install, parts.
+
 | command | what it does | MCP tool |
 |---|---|---|
 | `primegraph demos install` | Install a demo of the catalog as a new project of the signed-in user, as "Install" on the demo page does: a project named and categorized after the demo is created with the user as its owner, then the server imports the demo into it. | `install_demo_project` |
@@ -155,6 +165,8 @@ that parameter as a flag.
 | `primegraph demos read` | Read one demo of the catalog. | `get_demo_project` |
 
 ## frontend
+
+The frontend graph: version state, nodes, validation, export and import, its own tools.
 
 | command | what it does | MCP tool |
 |---|---|---|
@@ -207,6 +219,8 @@ that parameter as a flag.
 
 ## integrations
 
+Integrations: list, check, unlink, GitHub repositories, Codemagic applications.
+
 | command | what it does | MCP tool |
 |---|---|---|
 | `primegraph integrations check` | Run the Check of one environment link, as the Check button of the provider table does: PrimeGraph calls the provider with the stored authorization and reports whether it still reaches the linked project, account or application. | `check_integration` |
@@ -217,6 +231,8 @@ that parameter as a flag.
 
 ## members
 
+Project users and their roles.
+
 | command | what it does | MCP tool |
 |---|---|---|
 | `primegraph members delete` | Remove a member from the project, the caller included, together with their newest invite; the project disappears from their project list. | `remove_project_user` |
@@ -225,6 +241,8 @@ that parameter as a flag.
 | `primegraph members role set` | Change the role of a member of the project, the caller included. | `change_project_user_role` |
 
 ## models
+
+The models graph: version state, nodes, validation, export and import, its own tools.
 
 | command | what it does | MCP tool |
 |---|---|---|
@@ -252,6 +270,8 @@ that parameter as a flag.
 
 ## project
 
+One project: details, environments, images, demo catalog entry, folders.
+
 | command | what it does | MCP tool |
 |---|---|---|
 | `primegraph project cover set` | Set the cover image of the project — the picture of its demo card — from a project asset ({ source: "asset", assetId }) or from a file ({ source: "file", file }), or remove it with cover null. | `set_project_cover` |
@@ -276,6 +296,8 @@ that parameter as a flag.
 | `primegraph project update` | Change the category, the tags and the public links of the project, shown on its overview. | `update_project_details` |
 
 ## project-graph
+
+The project graph by version: nodes, dependencies, validation, publish, deploy, versions.
 
 | command | what it does | MCP tool |
 |---|---|---|
@@ -312,6 +334,8 @@ that parameter as a flag.
 
 ## projects
 
+Projects: list, create, delete, clone, declaration export and import, transfers.
+
 | command | what it does | MCP tool |
 |---|---|---|
 | `primegraph projects clone` | Clone the project into a new project owned by the signed-in user, as "Clone project" on the projects page does: the new project is created (category "other"), then the head version of this project is exported as an archive and imported into it. | `clone_project` |
@@ -325,6 +349,8 @@ that parameter as a flag.
 
 ## reference
 
+Reference examples, chains, product overview.
+
 | command | what it does | MCP tool |
 |---|---|---|
 | `primegraph reference chains list` | Working example — tested; the standard to match. | `list_reference_chains` |
@@ -335,6 +361,8 @@ that parameter as a flag.
 | `primegraph reference parts read` | Read one part of a published version of a catalog example in the public format: a page of its node list, one node alone, one node with everything below it (a block with its steps, a transport with its events), and for a ScreenKit example one screen, the names of its theme components or templates by cursor, one component or template by name, the theme settings, or a store it binds. | `read_reference_example_part` |
 
 ## screen-kit
+
+The ScreenKit graph: version state, nodes, validation, export and import, its own tools.
 
 | command | what it does | MCP tool |
 |---|---|---|
@@ -390,6 +418,8 @@ that parameter as a flag.
 
 ## stores
 
+Stores: list, read, save, delete, profile.
+
 | command | what it does | MCP tool |
 |---|---|---|
 | `primegraph stores delete` | Deletes a store of the project for good, as Delete in Settings › Stores does. | `delete_store` |
@@ -399,6 +429,8 @@ that parameter as a flag.
 | `primegraph stores save` | Creates a store of the project or replaces one whole, as Save in the store dialog of Settings › Stores does. | `save_store` |
 
 ## themes
+
+Project themes, global themes, built-in templates, fonts.
 
 | command | what it does | MCP tool |
 |---|---|---|
@@ -430,6 +462,8 @@ that parameter as a flag.
 
 ## user
 
+Your profile: read, rename, photo.
+
 | command | what it does | MCP tool |
 |---|---|---|
 | `primegraph user photo set` | Set the photo of the signed-in user, as the profile page does: the image is published under the user's public images and its CDN link becomes the photoURL of the account; the previous photo is left in place. | `set_profile_photo` |
@@ -437,6 +471,8 @@ that parameter as a flag.
 | `primegraph user rename` | Set the display name of the signed-in user, the name shown on the profile page and next to their work in projects. | `rename_profile` |
 
 ## variables
+
+Project and graph variables, secrets, sync status, effective variables.
 
 | command | what it does | MCP tool |
 |---|---|---|

@@ -1,8 +1,10 @@
 import { readFile as readFileFromDisk, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { assembleArgs } from './args';
+import { assembleArgs, INPUT_FLAG, parseInputObject } from './args';
 import { OUT_FLAG } from './build';
+import { flagNameOf } from './flags';
+import { defaultsToHeadVersion, findGraphNode } from './graph-lookup';
 import type { ToolEntry } from './manifest';
 import { getDefaultProject } from '../config/settings';
 import { downloadTo } from '../files/download';
@@ -135,6 +137,43 @@ async function saveDownload(args: { answer: unknown; out: string; deps: RunDeps 
   args.deps.print(file);
 }
 
+function firstString(values: unknown[]): string | null {
+  const found = values.find((value) => typeof value === 'string' && value !== '');
+  return typeof found === 'string' ? found : null;
+}
+
+/**
+ * The flags with `--version` set to the head of the graph when the tool is scoped to a graph
+ * version, the graph is named and no version is given by a flag, `--input` or the placement.
+ */
+export async function withHeadVersion(args: {
+  call: ToolCaller;
+  tool: ToolEntry;
+  fixed: Record<string, unknown>;
+  flags: Record<string, unknown>;
+  defaultProject: string | null;
+  readFile: (path: string) => Promise<string>;
+}): Promise<Record<string, unknown>> {
+  if (!defaultsToHeadVersion(args.tool)) {
+    return args.flags;
+  }
+  const text = args.flags[INPUT_FLAG];
+  const input = await parseInputObject({
+    text: text === undefined ? undefined : String(text),
+    readFile: args.readFile,
+  });
+  const scope = (param: string): string | null =>
+    firstString([args.fixed[param], args.flags[flagNameOf(param)], input[param]]);
+
+  const graph = scope('entityId');
+  const project = scope('projectId') ?? args.defaultProject;
+  if (scope('versionId') !== null || graph === null || project === null) {
+    return args.flags;
+  }
+  const node = await findGraphNode({ call: args.call, project, graph });
+  return { ...args.flags, [flagNameOf('versionId')]: node.versionId };
+}
+
 /** Runs a generated command: assembles the arguments, uploads files, calls, prints or saves. */
 export async function runTool(args: {
   deps: RunDeps;
@@ -143,12 +182,22 @@ export async function runTool(args: {
   argv: Record<string, unknown>;
 }): Promise<void> {
   const { deps, tool } = args;
+  const defaultProject = await getDefaultProject(deps.host, deps.dir);
+  const readFile = deps.readFile ?? ((path: string) => readFileFromDisk(path, 'utf8'));
+  const flags = await withHeadVersion({
+    call: deps.call,
+    tool,
+    fixed: args.fixed,
+    flags: args.argv,
+    defaultProject,
+    readFile,
+  });
   const assembled = await assembleArgs({
     tool,
-    flags: args.argv,
+    flags,
     fixed: args.fixed,
-    defaultProject: await getDefaultProject(deps.host, deps.dir),
-    readFile: deps.readFile ?? ((path) => readFileFromDisk(path, 'utf8')),
+    defaultProject,
+    readFile,
   });
   const toolArgs = await stageFiles({
     toolArgs: assembled,

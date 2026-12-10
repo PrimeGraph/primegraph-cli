@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { summaryOf } from '../src/commands/build';
 import manifestJson from '../src/commands/generated/tools.json';
 import type { ToolManifest } from '../src/commands/manifest';
-import { RESOURCE_MAP } from '../src/commands/resource-map';
+import { GROUP_DESCRIPTIONS, RESOURCE_MAP } from '../src/commands/resource-map';
 import type { Placement } from '../src/commands/resource-map';
 
 const DOC_FILE = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'commands.md');
@@ -56,6 +56,7 @@ function byText(left: string, right: string): number {
 export function renderCommandsDoc(args: {
   manifest: ToolManifest;
   map: Record<string, Placement[]>;
+  descriptions: Record<string, string>;
 }): string {
   const lines = [
     '# Commands',
@@ -67,7 +68,12 @@ export function renderCommandsDoc(args: {
   ];
   const groups = rowsOf(args);
   for (const group of [...groups.keys()].sort(byText)) {
-    lines.push('', `## ${group}`, '', '| command | what it does | MCP tool |', '|---|---|---|');
+    lines.push('', `## ${group}`, '');
+    const description = args.descriptions[group];
+    if (description !== undefined) {
+      lines.push(`${description}.`, '');
+    }
+    lines.push('| command | what it does | MCP tool |', '|---|---|---|');
     const rows = [...(groups.get(group) ?? [])].sort((left, right) =>
       byText(left.command, right.command),
     );
@@ -80,7 +86,11 @@ export function renderCommandsDoc(args: {
 }
 
 async function main(): Promise<void> {
-  const text = renderCommandsDoc({ manifest: manifestJson as ToolManifest, map: RESOURCE_MAP });
+  const text = renderCommandsDoc({
+    manifest: manifestJson as ToolManifest,
+    map: RESOURCE_MAP,
+    descriptions: GROUP_DESCRIPTIONS,
+  });
   await mkdir(dirname(DOC_FILE), { recursive: true });
   await writeFile(DOC_FILE, text, 'utf8');
   process.stdout.write(`Wrote ${DOC_FILE}\n`);

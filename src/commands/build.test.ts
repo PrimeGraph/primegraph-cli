@@ -184,8 +184,23 @@ describe('buildGeneratedCommands', () => {
     const { output } = await parseWithOutput(['backend', 'blocks', 'read', '--help']);
     expect(output).toContain('Read one block of a graph. The answer is the block as stored.');
     expect(output).toContain('--version');
+    expect(output).toContain('Version ID; defaults to the head version of the graph');
     expect(output).toContain('--input');
     expect(output).not.toContain('--graph-kind');
+  });
+
+  it('describes a group by its description, or as "<path> commands" without one', () => {
+    const commands = buildGeneratedCommands({
+      manifest: MANIFEST,
+      map: MAP,
+      descriptions: { backend: 'The backend graph' },
+      run: () => Promise.resolve(),
+    });
+    expect(commands.map((command) => command.describe)).toEqual([
+      'The backend graph',
+      'frontend commands',
+      'projects commands',
+    ]);
   });
 
   it('demands a subcommand below a group', async () => {

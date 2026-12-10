@@ -59,7 +59,9 @@ Every command with its flags: [docs/commands.md](docs/commands.md).
 
 The ids of the scope of a tool are the flags `--project`, `--graph` (the graph entity id) and
 `--version` (the graph version id). `--project` falls back to the default project set with
-`primegraph config set project <id>`; an explicit flag wins.
+`primegraph config set project <id>`; an explicit flag wins. `--version` defaults to the head
+version of the graph: with `--graph` (or `entityId` in `--input`) and no version, the CLI reads the
+head from `get_project_graph` and sends it; a graph that is not on the project graph is an error.
 
 `primegraph mcp tools` lists the tools this CLI was built with (`--live` asks the server), and
 `primegraph mcp call <tool> --input '<json>'` calls any tool by its name, including one the server

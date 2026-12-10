@@ -143,6 +143,76 @@ describe('stageFiles and runTool', () => {
     expect(lines).toEqual(['done: true']);
   });
 
+  describe('the head version', () => {
+    const tool: ToolEntry = {
+      name: 'read_block',
+      description: 'Read a block.',
+      params: [
+        param('projectId', 'string'),
+        param('entityId', 'string'),
+        param('versionId', 'string'),
+      ],
+      filePaths: [],
+    };
+
+    async function run(argv: Record<string, unknown>) {
+      const caller = fakeCaller(({ name }) =>
+        name === 'get_project_graph'
+          ? { nodes: [{ entityId: 'g-1', graphKind: 'BackendGraph', versionId: 'v-head' }] }
+          : { ok: true },
+      );
+      await runTool({
+        deps: {
+          call: caller.call,
+          fetch,
+          host: HOST,
+          dir,
+          print: () => undefined,
+          format: 'yaml',
+          setExitCode: () => undefined,
+          readFile: (path) => readFile(path, 'utf8'),
+        },
+        tool,
+        fixed: {},
+        argv,
+      });
+      return caller.calls;
+    }
+
+    it('reads the head of the graph once when no version is given', async () => {
+      const calls = await run({ project: 'p-1', graph: 'g-1' });
+      expect(calls.map((call) => call.name)).toEqual(['get_project_graph', 'read_block']);
+      expect(calls[1]?.args).toEqual({ projectId: 'p-1', entityId: 'g-1', versionId: 'v-head' });
+    });
+
+    it('takes the graph from --input', async () => {
+      const calls = await run({ input: '{"projectId":"p-1","entityId":"g-1"}' });
+      expect(calls.at(-1)?.args).toEqual({
+        projectId: 'p-1',
+        entityId: 'g-1',
+        versionId: 'v-head',
+      });
+    });
+
+    it('sends a given version without a lookup', async () => {
+      const calls = await run({ project: 'p-1', graph: 'g-1', version: 'v-old' });
+      expect(calls).toEqual([
+        { name: 'read_block', args: { projectId: 'p-1', entityId: 'g-1', versionId: 'v-old' } },
+      ]);
+      const fromInput = await run({
+        project: 'p-1',
+        input: '{"entityId":"g-1","versionId":"v-2"}',
+      });
+      expect(fromInput.map((call) => call.name)).toEqual(['read_block']);
+    });
+
+    it('names a graph that is not on the project graph', async () => {
+      await expect(run({ project: 'p-1', graph: 'g-none' })).rejects.toThrow(
+        new CliError('The graph g-none is not on the project graph of p-1'),
+      );
+    });
+  });
+
   describe('--out', () => {
     const tool: ToolEntry = { name: 'export_it', description: 'E.', params: [], filePaths: [] };
 

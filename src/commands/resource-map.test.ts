@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import manifestJson from './generated/tools.json';
 import type { ToolEntry, ToolManifest } from './manifest';
-import { RESOURCE_MAP } from './resource-map';
+import { GROUP_DESCRIPTIONS, RESOURCE_MAP } from './resource-map';
 
 const manifest = manifestJson as ToolManifest;
 const toolsByName = new Map<string, ToolEntry>(manifest.tools.map((tool) => [tool.name, tool]));
@@ -128,5 +128,23 @@ describe('RESOURCE_MAP', () => {
       (placement) => placement.path.length < 2 || placement.path.length > 4,
     );
     expect(bad).toEqual([]);
+  });
+});
+
+describe('GROUP_DESCRIPTIONS', () => {
+  const groupPaths = new Set(
+    placements.flatMap((placement) =>
+      placement.path.slice(0, -1).map((_, end) => placement.path.slice(0, end + 1).join(' ')),
+    ),
+  );
+
+  it('describes every group of the map', () => {
+    const missing = [...groupPaths].filter((path) => !(GROUP_DESCRIPTIONS[path] ?? '').trim());
+    expect(missing).toEqual([]);
+  });
+
+  it('describes only groups the map produces', () => {
+    const unknown = Object.keys(GROUP_DESCRIPTIONS).filter((path) => !groupPaths.has(path));
+    expect(unknown).toEqual([]);
   });
 });

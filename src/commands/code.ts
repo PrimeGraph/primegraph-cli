@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import type { Argv, CommandModule } from 'yargs';
 
+import { findGraphNode, type GraphNode } from './graph-lookup';
 import { type Download, downloadOf, isRefusal, printAnswer } from './run';
 import { getDefaultProject } from '../config/settings';
 import { downloadTo } from '../files/download';
@@ -33,10 +34,6 @@ const POLL_INTERVAL_MS = 3000;
 
 const POLL_DEADLINE_MS = 30 * 60 * 1000;
 
-const PAGE_LIMIT = 200;
-
-const MAX_PAGES = 10_000;
-
 /** The `graphKind` of `export_graph_code` for each kind of the project graph. */
 const TOOL_KIND_OF: Record<string, string> = {
   ModelsGraph: 'models',
@@ -59,13 +56,6 @@ interface PullOptions {
   out: string;
   archive: boolean;
   force: boolean;
-}
-
-interface GraphNode {
-  entityId: string;
-  graphKind: string;
-  versionId: string;
-  name: string;
 }
 
 interface TransferStep {
@@ -100,48 +90,6 @@ export function normalizeLanguage(value: string): Language {
     throw new CliError(`--language must be one of ${LANGUAGES.join(', ')}; got ${value}`, 2);
   }
   return found;
-}
-
-function nodeOf(value: unknown): GraphNode | null {
-  if (!isRecord(value)) {
-    return null;
-  }
-  return {
-    entityId: stringOf(value['entityId']),
-    graphKind: stringOf(value['graphKind']),
-    versionId: stringOf(value['versionId']),
-    name: stringOf(value['name']),
-  };
-}
-
-async function findGraphNode(args: {
-  deps: CodeCommandDeps;
-  project: string;
-  graph: string;
-}): Promise<GraphNode> {
-  let after: string | null = null;
-  for (let page = 0; page < MAX_PAGES; page++) {
-    const answer = await args.deps.call('get_project_graph', {
-      projectId: args.project,
-      limit: PAGE_LIMIT,
-      ...(after === null ? {} : { after }),
-    });
-    if (!isRecord(answer) || isRefusal(answer)) {
-      throw new CliError(
-        `Cannot read the project graph of ${args.project}:\n${render(answer, 'yaml')}`,
-      );
-    }
-    const nodes = Array.isArray(answer['nodes']) ? answer['nodes'].map(nodeOf) : [];
-    const found = nodes.find((node) => node !== null && node.entityId === args.graph);
-    if (found) {
-      return found;
-    }
-    after = nullableString(answer['next']);
-    if (after === null) {
-      break;
-    }
-  }
-  throw new CliError(`The graph ${args.graph} is not on the project graph of ${args.project}`);
 }
 
 function toolKindOf(node: GraphNode): string {
@@ -236,7 +184,11 @@ async function pullGraph(args: {
   graph: string;
 }): Promise<void> {
   const { deps, options } = args;
-  const node = await findGraphNode({ deps, project: options.project, graph: args.graph });
+  const node = await findGraphNode({
+    call: deps.call,
+    project: options.project,
+    graph: args.graph,
+  });
   const kind = toolKindOf(node);
   checkLanguage({ kind, node, language: options.language });
   const versionId = options.version ?? node.versionId;

@@ -2,6 +2,7 @@ import type { Argv, CommandModule, Options } from 'yargs';
 
 import { INPUT_FLAG } from './args';
 import { flagNameOf } from './flags';
+import { defaultsToHeadVersion } from './graph-lookup';
 import type { ToolEntry, ToolManifest, ToolParam } from './manifest';
 import type { Placement } from './resource-map';
 import type { ToolCaller } from '../mcp/client';
@@ -65,8 +66,19 @@ function mount(args: { root: Node; path: string[]; leaf: Leaf }): void {
   node.leaf = args.leaf;
 }
 
-function optionOf(param: ToolParam): Options {
-  const describe = param.description;
+const HEAD_VERSION_NOTE = 'defaults to the head version of the graph';
+
+function describeParam(tool: ToolEntry, param: ToolParam): string {
+  if (param.name !== 'versionId' || !defaultsToHeadVersion(tool)) {
+    return param.description;
+  }
+  return param.description === ''
+    ? HEAD_VERSION_NOTE
+    : `${param.description}; ${HEAD_VERSION_NOTE}`;
+}
+
+function optionOf(tool: ToolEntry, param: ToolParam): Options {
+  const describe = describeParam(tool, param);
   switch (param.kind) {
     case 'number':
       return { type: 'number', describe };
@@ -97,7 +109,7 @@ function leafCommand(args: {
       let built = yargs.usage(`$0 ${args.path.join(' ')} [options]\n\n${tool.description}`);
       for (const param of tool.params) {
         if (!(param.name in fixed)) {
-          built = built.option(flagNameOf(param.name), optionOf(param));
+          built = built.option(flagNameOf(param.name), optionOf(tool, param));
         }
       }
       return built
@@ -117,31 +129,38 @@ function leafCommand(args: {
   };
 }
 
+interface Tree {
+  run: RunTool;
+  /** Group descriptions keyed by the space-joined group path. */
+  descriptions: Record<string, string>;
+}
+
 function groupCommand(args: {
   name: string;
   path: string[];
   node: Node;
-  run: RunTool;
+  tree: Tree;
 }): CommandModule {
+  const where = args.path.join(' ');
   return {
     command: args.name,
-    describe: `${args.path.join(' ')} commands`,
+    describe: args.tree.descriptions[where] ?? `${where} commands`,
     builder: (yargs: Argv) =>
       yargs
-        .command(commandsOf({ node: args.node, path: args.path, run: args.run }))
-        .demandCommand(1, `Name a ${args.path.join(' ')} command`),
+        .command(commandsOf({ node: args.node, path: args.path, tree: args.tree }))
+        .demandCommand(1, `Name a ${where} command`),
     handler: () => undefined,
   };
 }
 
-function commandsOf(args: { node: Node; path: string[]; run: RunTool }): CommandModule[] {
+function commandsOf(args: { node: Node; path: string[]; tree: Tree }): CommandModule[] {
   return [...args.node.children.entries()]
     .sort(([left], [right]) => (left < right ? -1 : Number(left > right)))
     .map(([name, child]) => {
       const path = [...args.path, name];
       return child.leaf === null
-        ? groupCommand({ name, path, node: child, run: args.run })
-        : leafCommand({ name, path, leaf: child.leaf, run: args.run });
+        ? groupCommand({ name, path, node: child, tree: args.tree })
+        : leafCommand({ name, path, leaf: child.leaf, run: args.tree.run });
     });
 }
 
@@ -154,6 +173,8 @@ export function buildGeneratedCommands(args: {
   manifest: ToolManifest;
   map: Record<string, Placement[]>;
   run: RunTool;
+  /** Group descriptions keyed by the space-joined group path; a missing one reads "<path> commands". */
+  descriptions?: Record<string, string>;
 }): CommandModule[] {
   const root = newNode();
   for (const tool of args.manifest.tools) {
@@ -161,5 +182,9 @@ export function buildGeneratedCommands(args: {
       mount({ root, path: placement.path, leaf: { tool, fixed: placement.fixed ?? {} } });
     }
   }
-  return commandsOf({ node: root, path: [], run: args.run });
+  return commandsOf({
+    node: root,
+    path: [],
+    tree: { run: args.run, descriptions: args.descriptions ?? {} },
+  });
 }

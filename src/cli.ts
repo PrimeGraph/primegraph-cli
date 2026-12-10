@@ -10,7 +10,7 @@ import { configCommand } from './commands/config';
 import tools from './commands/generated/tools.json';
 import type { ToolManifest } from './commands/manifest';
 import { mcpCommand } from './commands/mcp';
-import { type Placement, RESOURCE_MAP } from './commands/resource-map';
+import { GROUP_DESCRIPTIONS, type Placement, RESOURCE_MAP } from './commands/resource-map';
 import { runTool } from './commands/run';
 import { resolveHost } from './config/host';
 import { configDir } from './config/paths';
@@ -158,6 +158,7 @@ export function createCli(args: {
       buildGeneratedCommands({
         manifest: deps.manifest,
         map: deps.map,
+        descriptions: GROUP_DESCRIPTIONS,
         run: (tool, fixed, argv) => runTool({ deps: runtime, tool, fixed, argv }),
       }),
     )
