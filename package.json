@@ -1,6 +1,6 @@
 {
   "name": "@primegraph/cli",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "The PrimeGraph command-line tool: sign in, manage projects and graphs, and pull generated code",
   "license": "MIT",
   "author": "PrimeGraph",
