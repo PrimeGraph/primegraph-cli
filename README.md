@@ -10,12 +10,11 @@ does, and the CLI shows what the server answers.
 ## Install
 
 ```sh
-npm i -g primegraph
-yarn global add primegraph
-pnpm add -g primegraph
-bun add -g primegraph
-npx primegraph --help          # without installing
-brew install primegraph/tap/primegraph
+npm i -g @primegraph/cli
+yarn global add @primegraph/cli
+pnpm add -g @primegraph/cli
+bun add -g @primegraph/cli
+npx @primegraph/cli --help   # without installing
 ```
 
 Requirements: Node.js 24. The package has no native addons, so the same install works
