@@ -3723,6 +3723,53 @@
       "filePaths": []
     },
     {
+      "name": "plan_entity_operations",
+      "description": "Turns a request for the operations of one entity (CRUD, queries and mutations, read and write, get/list/add/edit/remove) into the fraenkel tasks that build them, by code: their names, their requests and the store catalogue. Answers the calls to dispatch unchanged, the operations the graph already holds and those the store cannot hold. An entity no database dependency holds is refused as a need: it is created first.",
+      "params": [
+        {
+          "name": "projectId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "Project ID"
+        },
+        {
+          "name": "entityId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "Graph entity ID"
+        },
+        {
+          "name": "versionId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "Graph version ID"
+        },
+        {
+          "name": "entity",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The entity (table, collection) the operations read and write, as named."
+        },
+        {
+          "name": "operations",
+          "kind": "string-array",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The operations asked: CRUD, \"queries and mutations\", \"read and write\" are all five."
+        }
+      ],
+      "filePaths": []
+    },
+    {
       "name": "preview_figma_board_import",
       "description": "Dry-runs an import of the project's Figma board with the options, as the import dialog of the workspace previews it: answers the import report (counts, per-node warnings, the palette mapping applied, the fonts needing files, the nodes mapped onto elements) and the board summary. Nothing is written. Returns { report, summary }. A board reaches PrimeGraph only from the PrimeGraph plugin in Figma (Send board to PrimeGraph); a project without a board is refused with the way to send one. A refusal comes back as { valid: false, errorCount, errors: [{ path, message, rule, fix }] }: repair the rule from its fix note and try again; nothing was written.",
       "params": [
@@ -4179,6 +4226,21 @@
     {
       "name": "read_project_details",
       "description": "Read the settings of the project as its overview shows them. Returns the id, the name, the markdown description, the category, the tags, the public links, the logo, cover and screenshot URLs (hasLogo / hasCover tell whether they are set), who created and last changed the project and when, and the project graph version the description is read from (projectGraphVersionId, semanticalVersion \"HEAD\"). The description is empty while none is written. Any member may read it. A caller without the required project role gets { valid: false, errorCount, errors: [{ path, message }] } with the path \"access\".",
+      "params": [
+        {
+          "name": "projectId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "Project ID"
+        }
+      ],
+      "filePaths": []
+    },
+    {
+      "name": "read_project_graph_versions",
+      "description": "List the versions of the project graph that can be deployed: the head and every published version, each { versionId, semanticalVersion (\"HEAD\" for the head), isHead, published }, newest first.",
       "params": [
         {
           "name": "projectId",
@@ -8346,6 +8408,100 @@
           "nullable": false,
           "enum": null,
           "description": "The whole tag list the node carries after the write, as the TAGS tab of its editor sets it; omit it to keep the tags a replaced node has ([] on a new node)."
+        }
+      ],
+      "filePaths": []
+    },
+    {
+      "name": "write_entity_fields",
+      "description": "Writes plain fields into one entity of the database graph of the session, by code: a new entity is created on the store of the graph with a row of these fields and their key, a stored entity gets them added or retyped in its row (everything else stays). A plain field is a name and one type, with whether it is the key, required or nullable, nothing else. Code asks the type of a field the request names without one, and the key of a new entity the request gives none. Validated and written as write_entity writes. Returns { entityName, created }.",
+      "params": [
+        {
+          "name": "projectId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "Project ID"
+        },
+        {
+          "name": "entityId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "Graph entity ID"
+        },
+        {
+          "name": "versionId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "Graph version ID"
+        },
+        {
+          "name": "entityName",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The node name of the entity, PascalCase and unique in the graph, e.g. Orders."
+        },
+        {
+          "name": "fields",
+          "kind": "json",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "Every field the request adds, retypes or makes required or nullable, in order."
+        }
+      ],
+      "filePaths": []
+    },
+    {
+      "name": "write_model_fields",
+      "description": "Writes plain fields into one model of the models graph of the session, by code: a new model is created as an object of these fields, a stored object model gets them added or retyped (its other fields stay). A plain field is a name and one type, nothing else. Code asks the type of a field the request names without one. Checked and written as write_model_node writes. Returns { name, created }.",
+      "params": [
+        {
+          "name": "projectId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "Project ID"
+        },
+        {
+          "name": "entityId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "Graph entity ID"
+        },
+        {
+          "name": "versionId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "Graph version ID"
+        },
+        {
+          "name": "name",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The node name, PascalCase: the name `#/Name` refs spell."
+        },
+        {
+          "name": "fields",
+          "kind": "json",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "Every field the request adds or retypes, in its order."
         }
       ],
       "filePaths": []
