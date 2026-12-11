@@ -229,6 +229,7 @@ const PROJECT_GRAPH: Record<string, Placement[]> = {
   ],
   get_deploy_plan: at('project', 'deploy', 'plan'),
   get_deploy_status: at('project', 'deploy', 'status'),
+  read_project_graph_versions: at('project', 'deploy', 'versions'),
   start_project_deploy: at('project', 'deploy', 'start'),
   start_graph_deploy: at('project', 'deploy', 'start-graph'),
   flush_graph_deployment: inKinds({
@@ -283,6 +284,7 @@ const EVERY_GRAPH: Record<string, Placement[]> = {
 const MODELS: Record<string, Placement[]> = {
   write_model_node: at('models', 'nodes', 'write'),
   write_model_schemas: at('models', 'openapi', 'write'),
+  write_model_fields: at('models', 'fields', 'write'),
 };
 
 const DATABASE: Record<string, Placement[]> = {
@@ -297,6 +299,7 @@ const DATABASE: Record<string, Placement[]> = {
   validate_indexes: at('database', 'indexes', 'validate'),
   validate_relations: at('database', 'relations', 'validate'),
   remove_field: at('database', 'fields', 'delete'),
+  write_entity_fields: at('database', 'fields', 'write'),
   describe_database_migration: at('database', 'migration', 'read'),
   validate_access: [
     ...at('database', 'access', 'validate'),
@@ -310,6 +313,7 @@ const CONNECTOR: Record<string, Placement[]> = {
   write_operation: at('connector', 'operations', 'write'),
   validate_operation: at('connector', 'operations', 'validate'),
   operation_skeleton: at('connector', 'operations', 'skeleton'),
+  plan_entity_operations: at('connector', 'operations', 'plan'),
   validate_operation_kind: at('connector', 'envelope', 'validate'),
   validate_where: at('connector', 'where', 'validate'),
   validate_order: at('connector', 'order', 'validate'),
