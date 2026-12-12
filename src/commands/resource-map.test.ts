@@ -25,6 +25,7 @@ const GROUPS = [
   'frontend',
   'screen-kit',
   'reference',
+  'runs',
 ];
 
 const placements = Object.entries(RESOURCE_MAP).flatMap(([tool, list]) =>

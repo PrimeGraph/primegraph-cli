@@ -390,6 +390,19 @@ const REFERENCE: Record<string, Placement[]> = {
   show_reference_chain: at('reference', 'chains', 'read'),
 };
 
+const RUNS: Record<string, Placement[]> = {
+  run_start: at('runs', 'start'),
+  run_state: at('runs', 'read'),
+  run_next: at('runs', 'next'),
+  run_answer: at('runs', 'answer'),
+  run_cancel: at('runs', 'cancel'),
+  step_task: at('runs', 'steps', 'read'),
+  step_file: at('runs', 'steps', 'file'),
+  step_call: at('runs', 'steps', 'call'),
+  step_return: at('runs', 'steps', 'return'),
+  signature_of_part: at('runs', 'steps', 'signature'),
+};
+
 export const RESOURCE_MAP: Record<string, Placement[]> = {
   ...USER,
   ...PROJECTS,
@@ -409,6 +422,7 @@ export const RESOURCE_MAP: Record<string, Placement[]> = {
   ...LOGIC,
   ...SCREEN_KIT,
   ...REFERENCE,
+  ...RUNS,
 };
 
 const KIND_NAMES: Record<Kind, string> = {
@@ -513,6 +527,7 @@ const TOP_GROUPS: Record<string, string> = {
   assets: 'Assets: list, upload, rename, delete, sign',
   members: 'Project users and their roles',
   reference: 'Reference examples, chains, product overview',
+  runs: 'Runs of the PrimeGraph team: start, read, next, answer, cancel',
 };
 
 const NESTED_GROUPS: Record<string, string> = {
@@ -563,6 +578,7 @@ const NESTED_GROUPS: Record<string, string> = {
   'reference examples': 'Reference examples',
   'reference overview': 'The product overview',
   'reference parts': 'Parts of the reference examples',
+  'runs steps': 'Steps of a run, handed to the agents that work on them',
 };
 
 function kindGroups(kind: Kind): Record<string, string> {

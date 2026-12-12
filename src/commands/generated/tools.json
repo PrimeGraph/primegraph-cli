@@ -42,6 +42,14 @@
             "screenKit"
           ],
           "description": "The kind of the graph the session edits: models, backend, frontend, database, connector or screenKit."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -92,6 +100,14 @@
           "nullable": false,
           "enum": null,
           "description": "The top-level node whose subtree to lay out."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -123,6 +139,14 @@
           "nullable": false,
           "enum": null,
           "description": "Graph version ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -130,7 +154,16 @@
     {
       "name": "block_skeleton",
       "description": "The skeleton of a new block, derived from the block schema: every required field at its zero, and the closed sets a block is built from (the ten step kinds and the three kinds of a type reference). Fill it in instead of inventing the shape.",
-      "params": [],
+      "params": [
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
+        }
+      ],
       "filePaths": []
     },
     {
@@ -164,6 +197,14 @@
             "viewer"
           ],
           "description": "owner, editor or viewer"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -202,6 +243,14 @@
           "nullable": false,
           "enum": null,
           "description": "Id of the project environment, as list_integrations or list_environments reports it"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -256,6 +305,14 @@
           "nullable": false,
           "enum": null,
           "description": ""
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -279,6 +336,14 @@
           "nullable": false,
           "enum": null,
           "description": "Name of the new project; the workspace suggests \"<project name> copy\". Trimmed before it is stored; a blank name or one longer than 256 characters is refused."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -302,6 +367,14 @@
           "nullable": false,
           "enum": null,
           "description": "Id of the graph on the project graph. Graph ids (entityId) and version ids are opaque: read them with get_project_graph, never invent one."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -381,6 +454,14 @@
           "nullable": false,
           "enum": null,
           "description": "A quoted member: '\"push\"', '\"replace\"', …"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -404,6 +485,14 @@
           "nullable": false,
           "enum": null,
           "description": "Environment name, e.g. \"staging\". Trimmed before it is stored; must not be blank and must not repeat the name of another environment of the project, compared case-insensitively."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -454,6 +543,14 @@
           "nullable": false,
           "enum": null,
           "description": "Id of the folder the new one goes inside; omit or pass null for the root. Folder ids are opaque: read them with list_folders, never invent one."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -500,6 +597,14 @@
             "other"
           ],
           "description": "What the project is about, one of: business (Business), finance (Finance), ecommerce (E-commerce), marketplace (Marketplace), social (Social), messaging (Messaging), education (Education), healthAndFitness (Health & Fitness), foodAndDrink (Food & Drink), travel (Travel), entertainment (Entertainment), music (Music), news (News), productivity (Productivity), utilities (Utilities), lifestyle (Lifestyle), realEstate (Real Estate), sports (Sports), games (Games), ai (AI), developerTools (Developer Tools), other (Other). Use \"other\" when unsure."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -563,6 +668,14 @@
           "nullable": false,
           "enum": null,
           "description": "The graphs it depends on"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -610,6 +723,14 @@
           "nullable": false,
           "enum": null,
           "description": "What the new theme is a copy of: the built-in theme, a global or a project theme."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -673,6 +794,14 @@
           "nullable": false,
           "enum": null,
           "description": "The declared events; the stored ones when left out."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -736,6 +865,14 @@
           "nullable": false,
           "enum": null,
           "description": "The declared events; the stored ones when left out."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -759,6 +896,14 @@
           "nullable": false,
           "enum": null,
           "description": "Id of the asset. Asset ids are opaque: take them from list_assets, never invent one."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -782,6 +927,14 @@
           "nullable": false,
           "enum": null,
           "description": "Id of the environment, as list_environments reports it. Never guessed: read the list first and pass the id of the environment the user named."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -832,6 +985,14 @@
           "nullable": true,
           "enum": null,
           "description": "Folder of the same catalog that receives the content, or null for the root (the dialog's default); never the deleted folder itself. Folder ids are opaque: read them with list_folders, never invent one."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -882,6 +1043,14 @@
           "nullable": false,
           "enum": null,
           "description": "Id of the item, as list_graph_variables reports it"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -936,6 +1105,14 @@
           "nullable": false,
           "enum": null,
           "description": ""
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -951,6 +1128,14 @@
           "nullable": false,
           "enum": null,
           "description": "Project ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -974,6 +1159,14 @@
           "nullable": false,
           "enum": null,
           "description": "A deployment target of the project, read with list_project_deployment_targets"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -997,6 +1190,14 @@
           "nullable": false,
           "enum": null,
           "description": "Id of the graph on the project graph. Graph ids (entityId) and version ids are opaque: read them with get_project_graph, never invent one."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1020,6 +1221,14 @@
           "nullable": false,
           "enum": null,
           "description": "A hosting resource of the project, read with list_project_hosting_resources"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1043,6 +1252,14 @@
           "nullable": false,
           "enum": null,
           "description": "Graph entity ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1085,6 +1302,14 @@
           "nullable": false,
           "enum": null,
           "description": "The name of the entry in the theme."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1108,6 +1333,14 @@
           "nullable": false,
           "enum": null,
           "description": "Id of the item, as list_project_variables reports it"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1155,6 +1388,14 @@
           "nullable": false,
           "enum": null,
           "description": "The screen they open."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1178,6 +1419,14 @@
           "nullable": false,
           "enum": null,
           "description": "Id of the store. Store ids are opaque: take them from list_stores, never invent one."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1228,6 +1477,14 @@
           "nullable": false,
           "enum": null,
           "description": "The name of the entry in the theme."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1251,6 +1508,14 @@
           "nullable": false,
           "enum": null,
           "description": "The graph on the project graph. Ids are opaque: read them with get_project_graph, list_versions or the list tools, never invent one."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1272,6 +1537,14 @@
             "convex"
           ],
           "description": "The store of the graph: firestore, rtdb, data-connect, supabase or convex."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1322,6 +1595,14 @@
           "nullable": false,
           "enum": null,
           "description": "The name of the copy; one the theme does not hold."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1380,6 +1661,14 @@
           "nullable": false,
           "enum": null,
           "description": "The name of the copy; one the theme does not hold."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1411,6 +1700,14 @@
           "nullable": false,
           "enum": null,
           "description": "Graph version ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1476,6 +1773,14 @@
           "nullable": true,
           "enum": null,
           "description": "Top-level node ids from list_graph_nodes; null exports the whole graph."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1536,6 +1841,14 @@
             "Swift"
           ],
           "description": "The language of a models or connector graph; null for a backend, frontend or database graph, which emits in its own."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1578,6 +1891,14 @@
             "yaml"
           ],
           "description": "The text of the document: json or yaml, as the JSON and YAML buttons of the editor."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1601,6 +1922,14 @@
           "nullable": true,
           "enum": null,
           "description": "The version of the project graph to export; null for the head."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1616,6 +1945,14 @@
           "nullable": false,
           "enum": null,
           "description": "Project ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1639,6 +1976,14 @@
           "nullable": false,
           "enum": null,
           "description": "Graph entity ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1683,6 +2028,14 @@
           "nullable": false,
           "enum": null,
           "description": "The version of the graph whose deployment record is cleared."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1730,6 +2083,14 @@
           "nullable": false,
           "enum": null,
           "description": "The name of the artifact, as the build lists it"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1745,6 +2106,14 @@
           "nullable": false,
           "enum": null,
           "description": "Id of the demo, as list_demo_projects returns it"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1776,6 +2145,14 @@
           "nullable": false,
           "enum": null,
           "description": "The environments ticked in the dialog; the head goes into the default one only"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1799,6 +2176,14 @@
           "nullable": false,
           "enum": null,
           "description": ""
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1853,6 +2238,14 @@
           "nullable": false,
           "enum": null,
           "description": "The exportId export_graph returned."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1899,6 +2292,14 @@
             "screenKit"
           ],
           "description": "The kind of the graph the session edits: models, backend, frontend, database, connector or screenKit."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1930,6 +2331,14 @@
           "nullable": false,
           "enum": null,
           "description": "Graph version ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -1937,13 +2346,31 @@
     {
       "name": "get_product_overview",
       "description": "Read what PrimeGraph is and what it can do: the product text (what it is, its graphs, what comes out, why graphs, how the agents work, the comparison with FlutterFlow) and the facts read from the product tables (graph kinds, database stores, languages and transports per backend kind, frontend and ScreenKit platforms, provider SDKs, deployment targets). Answer questions about the product only from it; what it does not hold is not known. Needs no project.",
-      "params": [],
+      "params": [
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
+        }
+      ],
       "filePaths": []
     },
     {
       "name": "get_profile",
       "description": "Read the profile of the signed-in user. The profile is { email, displayName, photoURL, signInProviders }: displayName is null when none is set, photoURL is the account photo or that of its first sign-in provider (null for none), signInProviders lists the provider ids such as \"password\" or \"google.com\".",
-      "params": [],
+      "params": [
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
+        }
+      ],
       "filePaths": []
     },
     {
@@ -2004,6 +2431,14 @@
           "nullable": false,
           "enum": null,
           "description": "Graphs per page, 1–200"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2027,6 +2462,14 @@
           "nullable": false,
           "enum": null,
           "description": "The validationId validate_project_graph returned; omit it to read the latest validation of the project"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2050,6 +2493,14 @@
           "nullable": false,
           "enum": null,
           "description": "Id of the transfer, as the tool that started it returned"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2065,6 +2516,14 @@
           "nullable": false,
           "enum": null,
           "description": "Project ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2132,6 +2591,14 @@
           "nullable": false,
           "enum": null,
           "description": "The migration decisions of the database graphs, from describe_database_migration and the user's answers; [] when no migration needs a decision"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2155,6 +2622,14 @@
           "nullable": false,
           "enum": null,
           "description": ""
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2178,6 +2653,14 @@
           "nullable": false,
           "enum": null,
           "description": "A published version of the project, from list_versions."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2232,6 +2715,14 @@
           "nullable": false,
           "enum": null,
           "description": "How many nodes one page holds, 50 when omitted"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2279,6 +2770,14 @@
           "nullable": false,
           "enum": null,
           "description": "true writes over the theme the board was imported into last, keeping its id; false creates a new theme."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2344,6 +2843,14 @@
             "yaml"
           ],
           "description": "The text of the document: json or yaml, as the JSON and YAML buttons of the editor."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": [
@@ -2396,6 +2903,14 @@
             "yaml"
           ],
           "description": "The text of the document: json or yaml, as the JSON and YAML buttons of the editor."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": [
@@ -2421,6 +2936,14 @@
           "nullable": false,
           "enum": null,
           "description": "The .tar.gz archive of the project declaration, at most 4 GiB. A file reference, as the tool description says."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": [
@@ -2454,6 +2977,14 @@
           "nullable": true,
           "enum": null,
           "description": "The project theme the archive overwrites; null creates a new theme."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": [
@@ -2471,6 +3002,14 @@
           "nullable": false,
           "enum": null,
           "description": "Id of the demo, as list_demo_projects returns it"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2506,6 +3045,14 @@
             "viewer"
           ],
           "description": "owner, editor or viewer"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2529,6 +3076,14 @@
           "nullable": true,
           "enum": null,
           "description": "The folder to list; null lists every asset of the project."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2536,7 +3091,16 @@
     {
       "name": "list_builtin_theme_templates",
       "description": "The templates of the built-in theme of the product, the theme a new graph or project theme starts from, by name: each with its kind and what it is for. Returns { templates: [{ name, kind, description }] }.",
-      "params": [],
+      "params": [
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
+        }
+      ],
       "filePaths": []
     },
     {
@@ -2577,6 +3141,14 @@
             "frontend"
           ],
           "description": "The kind of the graph the block lives in: backend or frontend."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2592,6 +3164,14 @@
           "nullable": false,
           "enum": null,
           "description": "Project ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2637,6 +3217,14 @@
           "nullable": false,
           "enum": null,
           "description": "How many entries one page holds, 50 when omitted"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2743,6 +3331,14 @@
           "nullable": false,
           "enum": null,
           "description": "How many demos one page holds, 20 when omitted"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2785,6 +3381,14 @@
             "FrontendGraph"
           ],
           "description": "Kind of the graph of this session: BackendGraph or FrontendGraph. Models, database, connector and ScreenKit graphs have no variables."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2824,6 +3428,14 @@
           "nullable": true,
           "enum": null,
           "description": "The `nextCursor` of the previous page; null for the first page."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2839,6 +3451,14 @@
           "nullable": false,
           "enum": null,
           "description": "Project ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2873,6 +3493,14 @@
             "ProjectVariables"
           ],
           "description": "The catalog the folders belong to. Each catalog has its own separate folder tree and a folder of one catalog never holds an item of another: ModelsGraph, BackendsGraph, FrontendsGraph, DatabasesGraph, DatabaseConnectorsGraph and ScreenKitsGraph file graphs of that kind; ScreenKitThemes files project themes, ScreenKitStores stores, Assets project assets and ProjectVariables the project-wide environment variables and secrets."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2888,6 +3516,14 @@
           "nullable": false,
           "enum": null,
           "description": "Project ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2951,6 +3587,14 @@
             "wide"
           ],
           "description": "Templates only: the breakpoint band of the templates to list."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -2982,6 +3626,14 @@
           "nullable": false,
           "enum": null,
           "description": ""
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3052,6 +3704,14 @@
           "nullable": false,
           "enum": null,
           "description": "Only the nodes that carry this tag."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3094,6 +3754,14 @@
             "FrontendGraph"
           ],
           "description": "Kind of the graph of this session: BackendGraph or FrontendGraph. Models, database, connector and ScreenKit graphs have no variables."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3109,6 +3777,14 @@
           "nullable": false,
           "enum": null,
           "description": "Project ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3148,6 +3824,14 @@
           "nullable": true,
           "enum": null,
           "description": "The `nextCursor` of the previous page; null for the first page."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3163,6 +3847,14 @@
           "nullable": false,
           "enum": null,
           "description": "Project ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3170,7 +3862,16 @@
     {
       "name": "list_project_graph_variants",
       "description": "List every legal child graph a project can hold, one entry per variant of the templates panel: { id, graphKind, and by kind store / kind, language, framework / platform, language, framework, dependencyKinds (the kinds of graph it may depend on), transportKinds (backend), drivers (ScreenKit; no driver is always legal), deploymentTargetProviders (backend, ScreenKit) }. Pick a variant from this list instead of composing a combination: any other combination is refused.",
-      "params": [],
+      "params": [
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
+        }
+      ],
       "filePaths": []
     },
     {
@@ -3184,6 +3885,14 @@
           "nullable": false,
           "enum": null,
           "description": "Project ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3255,6 +3964,14 @@
             "wide"
           ],
           "description": "Templates only: the breakpoint band of the templates to list."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3294,6 +4011,14 @@
           "nullable": false,
           "enum": null,
           "description": ""
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3309,6 +4034,14 @@
           "nullable": false,
           "enum": null,
           "description": "Project ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3332,6 +4065,14 @@
           "nullable": false,
           "enum": null,
           "description": "Keep only the items filed directly in this folder (an id from folders); null keeps the items at the root; omit it to list every item"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3339,7 +4080,16 @@
     {
       "name": "list_projects",
       "description": "List every project the signed-in user is an active member of, whatever the role (owner, editor or viewer), in the order they were joined. Returns { projects: [{ id, name, joinedAt }] }, joinedAt in ISO 8601. Projects the user was removed from or has not accepted the invite to are not listed.",
-      "params": [],
+      "params": [
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
+        }
+      ],
       "filePaths": []
     },
     {
@@ -3361,6 +4111,14 @@
           "nullable": true,
           "enum": null,
           "description": "One platform of the clients (web, ios, android); null for every platform."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3407,6 +4165,14 @@
           "nullable": false,
           "enum": null,
           "description": "How many entries one page holds, 20 when omitted"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3438,6 +4204,14 @@
           "nullable": false,
           "enum": null,
           "description": "Graph version ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3461,6 +4235,14 @@
           "nullable": true,
           "enum": null,
           "description": "The folder to list; null lists every store of the project."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3540,6 +4322,14 @@
             "wide"
           ],
           "description": "Templates only: the breakpoint band of the templates to list."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3562,6 +4352,14 @@
             "convex-client"
           ],
           "description": "A transport kind whose events are picked from a provider catalog by `spec.type`."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3585,6 +4383,14 @@
           "nullable": false,
           "enum": null,
           "description": ""
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3639,6 +4445,14 @@
           "nullable": false,
           "enum": null,
           "description": ""
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3670,6 +4484,14 @@
           "nullable": true,
           "enum": null,
           "description": "Destination folder of the same catalog, or null for the root. Folder ids are opaque: read them with list_folders, never invent one."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3718,6 +4540,14 @@
             "search"
           ],
           "description": "The operation kind: get, select, insert, upsert, update, delete, sql (a store with a dialect) or search (a store with search or vector indexes)."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3765,6 +4595,14 @@
           "nullable": false,
           "enum": null,
           "description": "The operations asked: CRUD, \"queries and mutations\", \"read and write\" are all five."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3788,6 +4626,14 @@
           "nullable": false,
           "enum": null,
           "description": "What to import from the board; {} imports everything. `screens` and `components` are the node ids read_figma_board lists (absent: all), `paletteMapping` maps a palette slot to the id of a board color read_figma_board lists in `colorSources` (absent: matched by name), `elementMapping` maps a node id to the element kind it imports as."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3846,6 +4692,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole program in the public format: kind, doc, input, output, callbacks and program { language, source }."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3861,6 +4715,14 @@
           "nullable": false,
           "enum": null,
           "description": "Project ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3911,6 +4773,14 @@
           "nullable": false,
           "enum": null,
           "description": "The name of the block, as the graph keys it (letters, digits, \"_\" and \"-\")."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3942,6 +4812,14 @@
           "nullable": false,
           "enum": null,
           "description": "The part to read"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3981,6 +4859,14 @@
           "nullable": false,
           "enum": null,
           "description": "The node name of the entity, PascalCase and unique in the graph, e.g. Orders."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -3996,6 +4882,14 @@
           "nullable": false,
           "enum": null,
           "description": "Project ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4011,6 +4905,14 @@
           "nullable": false,
           "enum": null,
           "description": "The global theme, as list_global_themes names it."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4045,6 +4947,14 @@
           "nullable": false,
           "enum": null,
           "description": "The name of the entry in the theme."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4076,6 +4986,14 @@
             "widgets"
           ],
           "description": "colors (light and dark slots, custom colors, dark mode), typography, fonts (font families and icon sets), tokens (spacing, radius, shadows, breakpoints), variables (variable collections and styles), appearance (loading indicator, scrollbar, pull to refresh, transitions, app frame) or widgets."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4130,6 +5048,14 @@
           "nullable": false,
           "enum": null,
           "description": "What to read."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4169,6 +5095,14 @@
           "nullable": false,
           "enum": null,
           "description": "The node name of the operation, PascalCase and unique in the graph, named after what it does, e.g. ListOrders."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4219,6 +5153,14 @@
           "nullable": false,
           "enum": null,
           "description": "The name of the program, as the graph keys it: PascalCase, letters and digits."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4234,6 +5176,14 @@
           "nullable": false,
           "enum": null,
           "description": "Project ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4249,6 +5199,14 @@
           "nullable": false,
           "enum": null,
           "description": "Project ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4272,6 +5230,14 @@
           "nullable": false,
           "enum": null,
           "description": "Graph entity ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4314,6 +5280,14 @@
           "nullable": false,
           "enum": null,
           "description": "The name of the entry in the theme."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4353,6 +5327,14 @@
             "widgets"
           ],
           "description": "colors (light and dark slots, custom colors, dark mode), typography, fonts (font families and icon sets), tokens (spacing, radius, shadows, breakpoints), variables (variable collections and styles), appearance (loading indicator, scrollbar, pull to refresh, transitions, app frame) or widgets."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4399,6 +5381,14 @@
           "nullable": false,
           "enum": null,
           "description": "The part to read"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4446,6 +5436,14 @@
           "nullable": false,
           "enum": null,
           "description": "The part of the screen to read."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4477,6 +5475,14 @@
           "nullable": false,
           "enum": null,
           "description": "Graph version ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4500,6 +5506,14 @@
           "nullable": false,
           "enum": null,
           "description": "Id of the store. Store ids are opaque: take them from list_stores, never invent one."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4539,6 +5553,14 @@
           "nullable": false,
           "enum": null,
           "description": "The `<versionId>.yaml#/Name` ref read_operation listed."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4589,6 +5611,14 @@
           "nullable": false,
           "enum": null,
           "description": "The name of the entry in the theme."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4636,6 +5666,14 @@
             "widgets"
           ],
           "description": "colors (light and dark slots, custom colors, dark mode), typography, fonts (font families and icon sets), tokens (spacing, radius, shadows, breakpoints), variables (variable collections and styles), appearance (loading indicator, scrollbar, pull to refresh, transitions, app frame) or widgets."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4694,6 +5732,14 @@
           "nullable": true,
           "enum": null,
           "description": "The `nextCursor` of the previous page of event names; null for the first."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4752,6 +5798,14 @@
           "nullable": false,
           "enum": null,
           "description": "The name of the event; unique across the whole graph, like every node name."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4807,6 +5861,14 @@
           "nullable": false,
           "enum": null,
           "description": "True only when the request says to remove the indexes or checks naming the field with it; false otherwise: code asks."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4822,6 +5884,14 @@
           "nullable": false,
           "enum": null,
           "description": "Project ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4845,6 +5915,14 @@
           "nullable": false,
           "enum": null,
           "description": "E-mail address of the member, as list_project_users reports it; case-insensitive"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4876,6 +5954,14 @@
           "nullable": false,
           "enum": null,
           "description": "The new name."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4907,6 +5993,14 @@
           "nullable": false,
           "enum": null,
           "description": "Environment name, e.g. \"staging\". Trimmed before it is stored; must not be blank and must not repeat the name of another environment of the project, compared case-insensitively."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -4973,6 +6067,14 @@
           "nullable": false,
           "enum": null,
           "description": "The new name of the field, copied exactly from the request."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5023,6 +6125,14 @@
           "nullable": false,
           "enum": null,
           "description": "Name of the folder as the user reads it, e.g. \"Billing\"; must not be blank"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5082,6 +6192,14 @@
           "nullable": false,
           "enum": null,
           "description": "The new name of the node, copied exactly from the request."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5097,6 +6215,14 @@
           "nullable": false,
           "enum": null,
           "description": "The new display name of the user"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5144,6 +6270,14 @@
           "nullable": true,
           "enum": null,
           "description": "The folder to move it to; kept when left out."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5191,6 +6325,14 @@
           "nullable": false,
           "enum": null,
           "description": "The new name."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5230,6 +6372,14 @@
           "nullable": false,
           "enum": null,
           "description": ""
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5272,6 +6422,14 @@
             "yaml"
           ],
           "description": "The text of the file: json or yaml."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": [
@@ -5305,6 +6463,14 @@
           "nullable": false,
           "enum": null,
           "description": "Size of the file in bytes, at most 4294967296"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5328,6 +6494,14 @@
           "nullable": false,
           "enum": null,
           "description": ""
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5351,6 +6525,188 @@
           "nullable": false,
           "enum": null,
           "description": "Id of the import, as import_project_declaration returned"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
+        }
+      ],
+      "filePaths": []
+    },
+    {
+      "name": "run_answer",
+      "description": "Answers what a run asks the client (status awaiting-client), with what the client said, never on the client's behalf. An approval: `approval` approve when the client approves what `say` presents, or {correct} with what the client wants changed, in English. Questions: each answer under the id of its question, one of its option values unless the question takes a typed answer, and the words of the client in English when the client wrote some. The run goes on by itself: call run_next. Answers the run: its status (working, steps, awaiting-client, ended, failed, cancelled), the steps to start (each a subagent of the primegraph plugin, started with a message that names the callId, at once, without waiting for the subagents already working: a step may wait for a step listed after it), what the run says in English, the approval it asks of the client for what it presents in `say` and the questions it asks (both answered with run_answer), and its progress.",
+      "params": [
+        {
+          "name": "runId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The id of the run, as run_start answered it."
+        },
+        {
+          "name": "approval",
+          "kind": "json",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The client's approval of what the run presents, or what the client wants changed"
+        },
+        {
+          "name": "answers",
+          "kind": "json",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The answer of each question, by the id of the question"
+        },
+        {
+          "name": "message",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The client's words, in English"
+        }
+      ],
+      "filePaths": []
+    },
+    {
+      "name": "run_cancel",
+      "description": "Stops a run: its open steps are cancelled and nothing more is done.",
+      "params": [
+        {
+          "name": "runId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The id of the run, as run_start answered it."
+        }
+      ],
+      "filePaths": []
+    },
+    {
+      "name": "run_next",
+      "description": "Waits up to 50 seconds for the next steps of a run or its end. List in `ended` the steps whose subagents finished since the last call. Answers the run: its status (working, steps, awaiting-client, ended, failed, cancelled), the steps to start (each a subagent of the primegraph plugin, started with a message that names the callId, at once, without waiting for the subagents already working: a step may wait for a step listed after it), what the run says in English, the approval it asks of the client for what it presents in `say` and the questions it asks (both answered with run_answer), and its progress.",
+      "params": [
+        {
+          "name": "runId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The id of the run, as run_start answered it."
+        },
+        {
+          "name": "ended",
+          "kind": "string-array",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callIds of the steps whose subagents finished"
+        }
+      ],
+      "filePaths": []
+    },
+    {
+      "name": "run_start",
+      "description": "Starts a run of the PrimeGraph team on the server. A department carries a request to build or change the product from its intake to the handover, on the whole project or on one graph; a fix hands the request straight to the team of one graph. Answers the run: its status (working, steps, awaiting-client, ended, failed, cancelled), the steps to start (each a subagent of the primegraph plugin, started with a message that names the callId, at once, without waiting for the subagents already working: a step may wait for a step listed after it), what the run says in English, the approval it asks of the client for what it presents in `say` and the questions it asks (both answered with run_answer), and its progress.",
+      "params": [
+        {
+          "name": "projectId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "Project ID"
+        },
+        {
+          "name": "entityId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "Graph entity ID; required for a fix, for a department on one graph"
+        },
+        {
+          "name": "versionId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "Graph version ID; required for a fix, for a department on one graph"
+        },
+        {
+          "name": "kind",
+          "kind": "enum",
+          "required": true,
+          "nullable": false,
+          "enum": [
+            "fix",
+            "department"
+          ],
+          "description": "What runs: fix or department"
+        },
+        {
+          "name": "request",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The client's request, in the client's words"
+        },
+        {
+          "name": "english",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The request in English: what the agents work from"
+        },
+        {
+          "name": "language",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The client's language"
+        },
+        {
+          "name": "fileRefs",
+          "kind": "string-array",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The client's files of the request, each staged with request_file_upload; a department takes them, a fix none"
+        },
+        {
+          "name": "continues",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The runId of an earlier department run of the same project that ended: a follow-up about the same work goes on from its record; omitted for new work"
+        }
+      ],
+      "filePaths": []
+    },
+    {
+      "name": "run_state",
+      "description": "Reads a run as it stands, its open steps listed, without waiting. Answers the run: its status (working, steps, awaiting-client, ended, failed, cancelled), the steps to start (each a subagent of the primegraph plugin, started with a message that names the callId, at once, without waiting for the subagents already working: a step may wait for a step listed after it), what the run says in English, the approval it asks of the client for what it presents in `say` and the questions it asks (both answered with run_answer), and its progress.",
+      "params": [
+        {
+          "name": "runId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The id of the run, as run_start answered it."
         }
       ],
       "filePaths": []
@@ -5428,6 +6784,14 @@
           "nullable": false,
           "enum": null,
           "description": "One entry per project environment (ids from list_environments, never invented). Values are always strings; an environment left out gets an empty string. A secret ignores this field. An unknown environment is refused."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5451,6 +6815,14 @@
           "nullable": false,
           "enum": null,
           "description": ""
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5474,6 +6846,14 @@
           "nullable": false,
           "enum": null,
           "description": ""
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5521,6 +6901,14 @@
           "nullable": false,
           "enum": null,
           "description": "The stored name it is renamed from; every component that places it follows."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5579,6 +6967,14 @@
           "nullable": false,
           "enum": null,
           "description": "One entry per project environment (ids from list_environments, never invented). Values are always strings; an environment left out gets an empty string. A secret ignores this field. An unknown environment is refused."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5654,6 +7050,14 @@
           "nullable": false,
           "enum": null,
           "description": "The initial value, typed against the schema: a JSON literal written as text (\"{\\\"count\\\": 0}\", \"[]\", \"null\") or a ${...} expression gentzen validated."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5709,6 +7113,14 @@
           "nullable": false,
           "enum": null,
           "description": "The stored name it is renamed from; every place that uses it follows."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5740,6 +7152,14 @@
           "nullable": false,
           "enum": null,
           "description": "Graph version ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5775,6 +7195,14 @@
           "nullable": false,
           "enum": null,
           "description": "At most this many; 20 by default."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5798,6 +7226,14 @@
           "nullable": false,
           "enum": null,
           "description": "Id of the environment, as list_environments reports it. Never guessed: read the list first and pass the id of the environment the user named."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5856,6 +7292,14 @@
           "nullable": false,
           "enum": null,
           "description": "Every environment whose secret value is being written, in one batch"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5910,6 +7354,14 @@
           "nullable": false,
           "enum": null,
           "description": ""
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5964,6 +7416,14 @@
           "nullable": false,
           "enum": null,
           "description": ""
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -5979,6 +7439,14 @@
           "nullable": false,
           "enum": null,
           "description": "The new photo: a PNG, JPEG, GIF, WebP, AVIF or SVG image of at most 2 MiB. A file reference, as the tool description says."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": [
@@ -6004,6 +7472,14 @@
           "nullable": true,
           "enum": null,
           "description": "Where the new image comes from: a project asset or a file. null removes it."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": [
@@ -6045,6 +7521,14 @@
           "nullable": false,
           "enum": null,
           "description": "Graph ids of dependencies to drop"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -6084,6 +7568,14 @@
           "nullable": false,
           "enum": null,
           "description": "Package ids to drop"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -6107,6 +7599,14 @@
           "nullable": true,
           "enum": null,
           "description": "Where the new image comes from: a project asset or a file. null removes it."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": [
@@ -6132,6 +7632,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole new screenshot list, at most 10 items"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": [
@@ -6165,6 +7673,14 @@
           "nullable": false,
           "enum": null,
           "description": "Every environment whose secret value is being written, in one batch"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -6204,6 +7720,14 @@
           "nullable": true,
           "enum": null,
           "description": "The page of the answer, from 0; null for the first."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -6227,6 +7751,37 @@
           "nullable": false,
           "enum": null,
           "description": "Id of the asset. Asset ids are opaque: take them from list_assets, never invent one."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
+        }
+      ],
+      "filePaths": []
+    },
+    {
+      "name": "signature_of_part",
+      "description": "Gives the signature of the part your task hands you, rendered by the product from the part's schema: its imports, Input, Output, Callbacks and the function head, the body left as a TODO. Call it with the `partKey` of your task before you write the body; your answer carries back the `signatureId` it returns. Pass the callId of your step.",
+      "params": [
+        {
+          "name": "partKey",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The `partKey` of your task, word for word."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step this call works on"
         }
       ],
       "filePaths": []
@@ -6274,6 +7829,14 @@
           "nullable": true,
           "enum": null,
           "description": "null when `operationName` is given."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -6321,6 +7884,14 @@
           "nullable": false,
           "enum": null,
           "description": "The planId of the plan the user confirmed, exactly as the plan tool returned it. A start whose plan changed since is refused; read the plan again and show it."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -6411,6 +7982,14 @@
           "nullable": false,
           "enum": null,
           "description": "The planId of the plan the user confirmed, exactly as the plan tool returned it. A start whose plan changed since is refused; read the plan again and show it."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -6458,6 +8037,14 @@
           "nullable": false,
           "enum": null,
           "description": "The planId of the plan the user confirmed, exactly as the plan tool returned it. A start whose plan changed since is refused; read the plan again and show it."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -6536,6 +8123,106 @@
           "nullable": false,
           "enum": null,
           "description": "The planId of the plan the user confirmed, exactly as the plan tool returned it. A start whose plan changed since is refused; read the plan again and show it."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
+        }
+      ],
+      "filePaths": []
+    },
+    {
+      "name": "step_call",
+      "description": "Hands a task to another agent for a step, as your protocol calls that agent; the agent runs as a step of its own. Answers what the agent answered, or waiting: true while it still works: then call step_call again with the same arguments. The same agent and task called again for the step is the same call, never a second one.",
+      "params": [
+        {
+          "name": "callId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The id of the step, as the message of the step names it."
+        },
+        {
+          "name": "agent",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The agent to call, by the name your protocol calls it"
+        },
+        {
+          "name": "task",
+          "kind": "json",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "Its task, in the shape your protocol calls the agent with"
+        }
+      ],
+      "filePaths": []
+    },
+    {
+      "name": "step_file",
+      "description": "Reads one file the task of a step lists in `files` of step_task: a text file as its text, a picture as the picture. Pass the callId of your step.",
+      "params": [
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step this call works on"
+        },
+        {
+          "name": "name",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The name of the file, exactly as `files` of step_task lists it"
+        }
+      ],
+      "filePaths": []
+    },
+    {
+      "name": "step_return",
+      "description": "Hands in the answer of a step, in the shape step_task gave, and answers its verdict: valid, the issues to repair, the attempts left, the next part of the answer when it is given in parts, and whether the verdict is final. With checking, the answer is still being checked: call step_return again with the callId and no result.",
+      "params": [
+        {
+          "name": "callId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The id of the step, as the message of the step names it."
+        },
+        {
+          "name": "result",
+          "kind": "json",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The answer, in the shape of the JSON Schema step_task gave"
+        }
+      ],
+      "filePaths": []
+    },
+    {
+      "name": "step_task",
+      "description": "Takes the task of a step: the task, the facts code read for it, the rework to do, the JSON Schema of the answer step_return takes, the files the task may read with step_file, the attempt, and what was done for it before.",
+      "params": [
+        {
+          "name": "callId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "The id of the step, as the message of the step names it."
         }
       ],
       "filePaths": []
@@ -6594,6 +8281,14 @@
           "nullable": false,
           "enum": null,
           "description": "The name of the event; unique across the whole graph, like every node name."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -6617,6 +8312,14 @@
           "nullable": false,
           "enum": null,
           "description": "A deployment target of the project, read with list_project_deployment_targets"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -6640,6 +8343,14 @@
           "nullable": false,
           "enum": null,
           "description": "What to unlink: { provider, environmentId } with provider one of firebase, supabase, convex, vercel, cloudflare (each linked per environment) or codemagic (an environment linked to an application of a connected Codemagic account), or { provider: \"figma\" } for the bound Figma board"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -6663,6 +8374,14 @@
           "nullable": false,
           "enum": null,
           "description": "The complete markdown project description to store on the HEAD of the project graph"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -6725,6 +8444,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole new link list, in the order shown"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -6796,6 +8523,14 @@
           "nullable": false,
           "enum": null,
           "description": "Settings of the kind of the graph; graphKind must be the kind of the graph"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": [
@@ -6815,6 +8550,14 @@
           "nullable": false,
           "enum": null,
           "description": "Project ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -6838,6 +8581,14 @@
           "nullable": false,
           "enum": null,
           "description": "New project name. Trimmed before it is stored; must not be blank and must not exceed 256 characters."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -6888,6 +8639,14 @@
           "nullable": true,
           "enum": null,
           "description": "Id of the folder of the Assets catalog to file it in; null for the root."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": [
@@ -6929,6 +8688,14 @@
           "nullable": false,
           "enum": null,
           "description": "What the access rules belong to: an entity of the database graph of the session, or an operation of the connector graph of the session."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -6987,6 +8754,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole block in the public format."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7034,6 +8809,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole entity in the public format: key, schema, relations, defaults, fieldAccess, access, indexes and driver, every field present."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7081,6 +8864,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole entity in the public format: key, schema, relations, defaults, fieldAccess, access, indexes and driver, every field present."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7128,6 +8919,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole entity in the public format: key, schema, relations, defaults, fieldAccess, access, indexes and driver, every field present."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7176,6 +8975,14 @@
           "nullable": false,
           "enum": null,
           "description": "The extension step in the public format: { name, action }."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7222,6 +9029,14 @@
             "screenKit"
           ],
           "description": "The kind of the graph the session edits: models, backend, frontend, database, connector or screenKit."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7280,6 +9095,14 @@
           "nullable": false,
           "enum": null,
           "description": "The handler: { call, input, callbacks? } — the ref of the block it calls, the expression that builds the block input from the event scope, and the wiring of its callbacks."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7327,6 +9150,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole operation in the public format: kind, its target (targets for sql), input, output, access and the fields of its kind, every field present."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7374,6 +9205,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole entity in the public format: key, schema, relations, defaults, fieldAccess, access, indexes and driver, every field present."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7421,6 +9260,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole entity in the public format: key, schema, relations, defaults, fieldAccess, access, indexes and driver, every field present."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7468,6 +9315,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole operation in the public format: kind, its target (targets for sql), input, output, access and the fields of its kind, every field present."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7515,6 +9370,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole operation in the public format: kind, its target (targets for sql), input, output, access and the fields of its kind, every field present."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7562,6 +9425,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole operation in the public format: kind, its target (targets for sql), input, output, access and the fields of its kind, every field present."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7628,6 +9499,14 @@
           "nullable": false,
           "enum": null,
           "description": "The parameter objects: path, query, header and cookie; [] when none."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7686,6 +9565,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole program in the public format: kind, doc, input, output, callbacks and program { language, source }."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7701,6 +9588,14 @@
           "nullable": false,
           "enum": null,
           "description": "Project ID"
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7748,6 +9643,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole entity in the public format: key, schema, relations, defaults, fieldAccess, access, indexes and driver, every field present."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7785,6 +9688,14 @@
           "nullable": false,
           "enum": null,
           "description": "Every ref the schema may name: `#/Name` or `<versionId>.yaml#/Name`."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7832,6 +9743,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole screen ({ kind: \"screen\", ... }) or custom screen in the public format."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7887,6 +9806,14 @@
           "nullable": true,
           "enum": null,
           "description": "The interface of a screen not stored yet; null checks against the stored one."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7929,6 +9856,14 @@
           "nullable": false,
           "enum": null,
           "description": "Nested steps arrays of the step left for other steps; [] when none."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -7960,6 +9895,14 @@
           "nullable": true,
           "enum": null,
           "description": "The interface of a screen not stored yet; null checks against the stored one."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8003,6 +9946,14 @@
           "nullable": true,
           "enum": null,
           "description": "The colors of the theme, so `${theme.colors.<name>}` references of the section resolve against them; null checks them against the default palette."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8061,6 +10012,14 @@
           "nullable": false,
           "enum": null,
           "description": "The transport in the public format. For a transport the graph holds, `paths` stays absent: its stored events are kept, and events are written one at a time with write_transport_event. For a new transport, `paths` holds its first event."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8119,6 +10078,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole event in the public format."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8166,6 +10133,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole operation in the public format: kind, its target (targets for sql), input, output, access and the fields of its kind, every field present."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8213,6 +10188,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole operation in the public format: kind, its target (targets for sql), input, output, access and the fields of its kind, every field present."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8287,6 +10270,14 @@
           "nullable": false,
           "enum": null,
           "description": "The colors the node shows on the canvas after the write, as the COLORS tab of its editor sets them; omit them to keep the colors a replaced node has (the defaults on a new node)."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8353,6 +10344,14 @@
           "nullable": false,
           "enum": null,
           "description": "The steps in the public format, in order. A step of a name the array already holds takes its place; any other step is appended to the array."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8408,6 +10407,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole tag list the node carries after the write, as the TAGS tab of its editor sets it; omit it to keep the tags a replaced node has ([] on a new node)."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8455,6 +10462,14 @@
           "nullable": false,
           "enum": null,
           "description": "Every field the request adds, retypes or makes required or nullable, in order."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8502,6 +10517,14 @@
           "nullable": false,
           "enum": null,
           "description": "Every field the request adds or retypes, in its order."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8557,6 +10580,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole tag list the node carries after the write, as the TAGS tab of its editor sets it; omit it to keep the tags a replaced node has ([] on a new node)."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8596,6 +10627,14 @@
           "nullable": false,
           "enum": null,
           "description": "An OpenAPI 3.0 document in YAML or JSON with the models under components.schemas, written as OpenAPI is written: refs as `#/components/schemas/Name`."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8651,6 +10690,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole tag list the node carries after the write, as the TAGS tab of its editor sets it; omit it to keep the tags a replaced node has ([] on a new node)."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8725,6 +10772,14 @@
           "nullable": false,
           "enum": null,
           "description": "The colors the node shows on the canvas after the write, as the COLORS tab of its editor sets them; omit them to keep the colors a replaced node has (the defaults on a new node)."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8775,6 +10830,14 @@
           "nullable": false,
           "enum": null,
           "description": "The part that takes its place in the element tree of the stored entry (the tree of a component, the tree of the screen of a template); everything else stays."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8806,6 +10869,14 @@
           "nullable": false,
           "enum": null,
           "description": "The section whole, tagged by its name."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8853,6 +10924,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole screen ({ kind: \"screen\", ... }) or custom screen in the public format."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8900,6 +10979,14 @@
           "nullable": false,
           "enum": null,
           "description": "The part that takes its place in the stored screen; everything else stays."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -8955,6 +11042,14 @@
           "nullable": false,
           "enum": null,
           "description": "The whole route table, in order."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -9013,6 +11108,14 @@
           "nullable": false,
           "enum": null,
           "description": "The part that takes its place in the element tree of the stored entry (the tree of a component, the tree of the screen of a template); everything else stays."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -9052,6 +11155,14 @@
           "nullable": false,
           "enum": null,
           "description": "The section whole, tagged by its name."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -9126,6 +11237,14 @@
           "nullable": false,
           "enum": null,
           "description": "The colors the node shows on the canvas after the write, as the COLORS tab of its editor sets them; omit them to keep the colors a replaced node has (the defaults on a new node)."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []
@@ -9192,6 +11311,14 @@
           "nullable": true,
           "enum": null,
           "description": "The whole event in the public format; null removes the event of that name."
+        },
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
         }
       ],
       "filePaths": []

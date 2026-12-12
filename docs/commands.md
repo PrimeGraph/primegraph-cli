@@ -357,6 +357,23 @@ Reference examples, chains, product overview.
 | `primegraph reference overview read` | Read what PrimeGraph is and what it can do: the product text (what it is, its graphs, what comes out, why graphs, how the agents work, the comparison with FlutterFlow) and the facts read from the product tables (graph kinds, database stores, languages and transports per backend kind, frontend and ScreenKit platforms, provider SDKs, deployment targets). | `get_product_overview` |
 | `primegraph reference parts read` | Read one part of a published version of a catalog example in the public format: a page of its node list, one node alone, one node with everything below it (a block with its steps, a transport with its events), and for a ScreenKit example one screen, the names of its theme components or templates by cursor, one component or template by name, the theme settings, or a store it binds. | `read_reference_example_part` |
 
+## runs
+
+Runs of the PrimeGraph team: start, read, next, answer, cancel.
+
+| command | what it does | MCP tool |
+|---|---|---|
+| `primegraph runs answer` | Answers what a run asks the client (status awaiting-client), with what the client said, never on the client's behalf. | `run_answer` |
+| `primegraph runs cancel` | Stops a run: its open steps are cancelled and nothing more is done. | `run_cancel` |
+| `primegraph runs next` | Waits up to 50 seconds for the next steps of a run or its end. | `run_next` |
+| `primegraph runs read` | Reads a run as it stands, its open steps listed, without waiting. | `run_state` |
+| `primegraph runs start` | Starts a run of the PrimeGraph team on the server. | `run_start` |
+| `primegraph runs steps call` | Hands a task to another agent for a step, as your protocol calls that agent; the agent runs as a step of its own. | `step_call` |
+| `primegraph runs steps file` | Reads one file the task of a step lists in `files` of step_task: a text file as its text, a picture as the picture. | `step_file` |
+| `primegraph runs steps read` | Takes the task of a step: the task, the facts code read for it, the rework to do, the JSON Schema of the answer step_return takes, the files the task may read with step_file, the attempt, and what was done for it before. | `step_task` |
+| `primegraph runs steps return` | Hands in the answer of a step, in the shape step_task gave, and answers its verdict: valid, the issues to repair, the attempts left, the next part of the answer when it is given in parts, and whether the verdict is final. | `step_return` |
+| `primegraph runs steps signature` | Gives the signature of the part your task hands you, rendered by the product from the part's schema: its imports, Input, Output, Callbacks and the function head, the body left as a TODO. | `signature_of_part` |
+
 ## screen-kit
 
 The ScreenKit graph: version state, nodes, validation, export and import, its own tools.
