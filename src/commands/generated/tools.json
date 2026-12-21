@@ -2345,7 +2345,7 @@
     },
     {
       "name": "get_product_overview",
-      "description": "Read what PrimeGraph is and what it can do: the product text (what it is, its graphs, what comes out, why graphs, how the agents work, the comparison with FlutterFlow) and the facts read from the product tables (graph kinds, database stores, languages and transports per backend kind, frontend and ScreenKit platforms, provider SDKs, deployment targets). Answer questions about the product only from it; what it does not hold is not known. Needs no project.",
+      "description": "Read what PrimeGraph is and what it can do: the product text (what it is, its graphs, what comes out, why graphs, how the agents work, the comparison with FlutterFlow), `plansAndCredits` (how plans, seats, credits, the billing period, free projects and refusals of the plan work, without numbers), the facts read from the product tables (graph kinds, database stores, languages and transports per backend kind, frontend and ScreenKit platforms, provider SDKs, deployment targets) and `catalog`, the published plans with their prices, seats, monthly credits and features, the extra-seat offer, the credit packs, the starter credits, the free projects one person may own, the grace days and the late-join day; `catalog` is null while none is published, and `catalogNote` says which. Answer questions about the product only from it, every price, seat count or credit amount only from `catalog`; what it does not hold is not known. Needs no project.",
       "params": [
         {
           "name": "stepCallId",
@@ -2362,6 +2362,29 @@
       "name": "get_profile",
       "description": "Read the profile of the signed-in user. The profile is { email, displayName, photoURL, signInProviders }: displayName is null when none is set, photoURL is the account photo or that of its first sign-in provider (null for none), signInProviders lists the provider ids such as \"password\" or \"google.com\".",
       "params": [
+        {
+          "name": "stepCallId",
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "enum": null,
+          "description": "The callId of the step of a run this call works on, when it works on one"
+        }
+      ],
+      "filePaths": []
+    },
+    {
+      "name": "get_project_billing",
+      "description": "Read the plan and the credits of the project: { summary, month }. summary holds planId (free | basic | pro | max) and planName, state (active | grace | frozen | cancelled), the billing period windowStart..windowEnd, pendingChange (a downgrade, a cancellation or a seat change waiting for the end of the period, or null), graceUntil, seatsUsed of seats, the features of the plan, and creditsLeftMicroCredits, creditsSpentMicroCredits and creditsGrantedMicroCredits of the period; one credit is 1 000 000 micro-credits. A project without a subscription is on Free. month holds the counters of the current calendar month in UTC: agentTurns, images, searchQueries, publishes, deployments, nativeBuilds, exports, imports, clones, codeDownloads, mcpCalls and creditsSpentMicroCredits. Any member may read it, on every plan. A caller who is not an active member is refused at the path \"access\", an environment without a published catalog at the path \"billing\". A refusal comes back as { valid: false, errorCount, errors: [{ path, message }] }, the path naming the parameter at fault.",
+      "params": [
+        {
+          "name": "projectId",
+          "kind": "string",
+          "required": true,
+          "nullable": false,
+          "enum": null,
+          "description": "Project ID"
+        },
         {
           "name": "stepCallId",
           "kind": "string",
