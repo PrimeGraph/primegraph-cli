@@ -5190,7 +5190,7 @@
     },
     {
       "name": "read_project_details",
-      "description": "Read the settings of the project as its overview shows them. Returns the id, the name, the markdown description, the category, the tags, the public links, the logo, cover and screenshot URLs (hasLogo / hasCover tell whether they are set), who created and last changed the project and when, and the project graph version the description is read from (projectGraphVersionId, semanticalVersion \"HEAD\"). The description is empty while none is written. Any member may read it. A caller without the required project role gets { valid: false, errorCount, errors: [{ path, message }] } with the path \"access\".",
+      "description": "Read the settings of the project as its overview shows them. Returns the id, the name, the markdown description, the category, the tags, the public links, the logo, the cover and the screenshots, each image as { path, url } with its storage path and download URL (logo and cover are null while not set; hasLogo / hasCover tell the same), who created and last changed the project and when, and the project graph version the description is read from (projectGraphVersionId, semanticalVersion \"HEAD\"). The description is empty while none is written. Any member may read it. A caller without the required project role gets { valid: false, errorCount, errors: [{ path, message }] } with the path \"access\".",
       "params": [
         {
           "name": "projectId",
